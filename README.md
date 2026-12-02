@@ -43,7 +43,7 @@ Next.js canary / Playwright alpha)を先に動かします。Vitest 5 は 2026-1
 | バリデーション | [Zod](https://zod.dev) | 4.6 |
 | Lint / Format | [Biome](https://biomejs.dev) | 2.5 |
 | 単体テスト | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) | 5.0 |
-| E2E テスト | [Playwright](https://playwright.dev)(Chromium / Firefox) | 1.66(alpha) |
+| E2E テスト | [Playwright](https://playwright.dev)(Chromium / WebKit) | 1.66(alpha) |
 | UI / スタイル | [shadcn/ui](https://ui.shadcn.com)(new-york)+ [Tailwind CSS](https://tailwindcss.com)(`@tailwindcss/postcss`) | — / 4.3 |
 | ツール/タスク管理 | [mise](https://mise.jdx.dev)(Node / pnpm バージョン + タスクランナー) | — |
 | バンドルサイズ監視 | [size-limit](https://github.com/ai/size-limit) | 14 |

@@ -65,7 +65,7 @@ jobs:
       # (mcr.microsoft.com/playwright)が存在しない。正式版の公開後は
       # `container: image: mcr.microsoft.com/playwright:v1.64.x-noble` に戻し、このステップを削除する。
       - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps chromium firefox
+        run: pnpm exec playwright install --with-deps chromium webkit
 
       - name: Build
         run: pnpm run build

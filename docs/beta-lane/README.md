@@ -28,3 +28,4 @@ stable minor、pinned prerelease に対応する stable は `mise run outdated` 
 - `openapi-typescript`: 公式 release / changelog に TypeScript 7 対応の明示があるまで待機する。
 - Agent UI: 2026-10-04 に発火し、2026-10-06 に検証した。ハブの部品が更新されたら、同じく commit と import closure を確定してから再検証する。
 - Node.js 26: 2026-11-15 に発火し、同日に検証した。ハブの worker ローダーと Docker イメージが残る(ハブ spec `011`)。
+- E2E ブラウザ(2026-12-02): ハブ spec `013` に合わせ、E2E を Chromium と WebKit の 2 系にした(Firefox は外した)。過去の記録にある「Firefox は CI で実行」は当時の状態であり、履歴として変えない。承認者は GitHub アカウント `Fukuchan77`。
