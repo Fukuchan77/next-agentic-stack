@@ -9,10 +9,11 @@
 
 2026-10-03 から、本リポジトリは統合ハブ
 [`vaz-agentic-ai-next`](https://github.com/Fukuchan77/vaz-agentic-ai-next) の
-**TypeScript ベータ検証レーン**を兼ねます。ハブは安定版チャネルで、TypeScript 6 / Node 24 LTS /
-Next.js 安定版に意図的に留まっています。本リポジトリでは、それらの次の版(TypeScript 7 / Node 26 /
-Next.js canary / Playwright alpha)を先に動かします。Vitest 5 は 2026-10-03 にハブへ取り込まれ、
-両リポジトリで同じメジャーになりました。
+**TypeScript ベータ検証レーン**を兼ねます。ハブは安定版チャネルで、本リポジトリは「ハブの次の版」を先に動かします。
+ハブは 2026-11-15 に Node 26 LTS へ移行済み(ハブ spec `011`)で、TypeScript 7 の安定版と Vitest 5 も取り込み済みです。
+そのため本リポジトリが先行するのは、TypeScript 7.x の nightly、Next.js canary、Playwright alpha です。
+版の現況は `package.json` と `mise.toml` が正本で、ハブの対応表は
+[`docs/dependency-policy.md`](https://github.com/Fukuchan77/vaz-agentic-ai-next/blob/main/docs/dependency-policy.md) にあります。
 
 - 検証記録の一覧と待機中のトリガーは [beta-lane index](docs/beta-lane/README.md) で管理します。
 - 検証した結果は、ハブの `docs/dependency-policy.md` §8 の手順でだけハブへ持ち込みます。
@@ -36,7 +37,7 @@ Next.js canary / Playwright alpha)を先に動かします。Vitest 5 は 2026-1
 | --- | --- | --- |
 | ランタイム | [Node.js](https://nodejs.org) | 26.14 |
 | 言語 | [TypeScript](https://www.typescriptlang.org)(Go 製ネイティブコンパイラ) | 7.2(nightly) |
-| パッケージ管理 | [pnpm](https://pnpm.io) | 12.6 |
+| パッケージ管理 | [pnpm](https://pnpm.io) | 12.26 |
 | フレームワーク | [Next.js](https://nextjs.org)(App Router + Turbopack) | 16.6(canary) |
 | UI | [React](https://react.dev) | 19.3 |
 | AI | [Vercel AI SDK](https://ai-sdk.dev)(Anthropic / OpenAI / Ollama) | 7.0 |
