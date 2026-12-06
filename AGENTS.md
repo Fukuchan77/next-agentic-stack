@@ -18,7 +18,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+`next dev` restores this block if you remove it. Commit it with your changes to keep the working tree clean.
 
 <!-- END:nextjs-agent-rules -->
 
@@ -53,14 +53,14 @@ Direct pnpm equivalents (when mise is unavailable):
 ### Tech stack
 
 - **Node.js 26.14** + **pnpm 12.26** (pinned in `mise.toml` and `package.json`)
-- **Next.js 16.5 canary** (App Router, Turbopack is the default bundler) + **React 19.3**
-- **TypeScript 7.1 nightly** — the Go-native compiler; `tsc` is fast, and there is no JS compiler API
+- **Next.js 16.6 canary** (App Router, Turbopack is the default bundler) + **React 19.3**
+- **TypeScript 7.2 nightly** — the Go-native compiler; `tsc` is fast, and there is no JS compiler API
 - **Vercel AI SDK 7** — `ToolLoopAgent`, `createAgentUIStreamResponse`, `useChat` (`@ai-sdk/react`)
 - **Providers** — Anthropic (`@ai-sdk/anthropic`), OpenAI (`@ai-sdk/openai`), Ollama (`@ai-sdk/openai-compatible`)
 - **Zod 4.6** — validation for env vars, request bodies and tool inputs
 - **Biome 2.5** — linting and formatting (with the `next`, `react` and `test` domains)
 - **Vitest 5** — unit testing ([vitest.config.ts](vitest.config.ts), jsdom)
-- **Playwright 1.65 alpha** — E2E testing ([playwright.config.ts](playwright.config.ts))
+- **Playwright 1.66 alpha** — E2E testing ([playwright.config.ts](playwright.config.ts))
 - **shadcn/ui (new-york) + Tailwind CSS 4** — Tailwind runs through `@tailwindcss/postcss` ([postcss.config.mjs](postcss.config.mjs)); theme tokens in `src/app/globals.css`; components in `src/components/ui`
 
 ### Directory structure
