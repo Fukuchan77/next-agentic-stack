@@ -10,11 +10,11 @@
 		"node": ">=26.13.1"
 	},
 	"dependencies": {
-		"@ai-sdk/anthropic": "^4.0.112",
-		"@ai-sdk/openai": "^4.0.126",
-		"@ai-sdk/openai-compatible": "^3.0.97",
-		"@ai-sdk/react": "^4.0.190",
-		"ai": "^7.0.185",
+		"@ai-sdk/anthropic": "^4.0.113",
+		"@ai-sdk/openai": "^4.0.127",
+		"@ai-sdk/openai-compatible": "^3.0.98",
+		"@ai-sdk/react": "^4.0.192",
+		"ai": "^7.0.187",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"lucide-react": "^1.80.0",
