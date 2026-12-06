@@ -1,6 +1,9 @@
 name: lint
 
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 # GITHUB_TOKEN は読み取り専用にする(書き込み権限を要する job はない)
 permissions:
@@ -17,10 +20,10 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Node / pnpm は mise.toml の固定バージョンで用意する
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -37,12 +40,12 @@ jobs:
 
     steps:
       # gitleaks git はコミット単位で走査するため全履歴が必要(既定の depth 1 だと 1 コミットしか見ない)
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       # gitleaks は mise.toml の固定バージョンで用意する
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Secret Scan
         run: mise run secret-scan
