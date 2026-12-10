@@ -1,4 +1,9 @@
-import { clientKey, createRateLimiter, UNTRUSTED_CLIENT_KEY } from "@/lib/rate-limit";
+import {
+	clientKey,
+	createRateLimiter,
+	type RateLimitWindow,
+	UNTRUSTED_CLIENT_KEY,
+} from "@/lib/rate-limit";
 
 function fakeClock(start = 0) {
 	let at = start;
@@ -65,22 +70,23 @@ test.each([
 	expect(clientKey(requestWith(headers), hops)).toBe(UNTRUSTED_CLIENT_KEY);
 });
 
-test("clientKey accepts IPv6 addresses", () => {
-	expect(clientKey(requestWith({ "x-forwarded-for": "2001:db8::1" }), 1)).toBe("2001:db8::1");
-});
-
-test("rate limiter caps the number of tracked keys and counts the excess in one shared bucket", () => {
+test("rate limiter never holds more than maxEntries windows and shares one overflow bucket", () => {
+	const store = new Map<string, RateLimitWindow>();
 	const limiter = createRateLimiter({
 		limit: 1,
 		windowMs: 60_000,
 		now: fakeClock().now,
 		maxEntries: 3,
+		store,
 	});
 
-	for (const key of ["a", "b", "c"]) expect(limiter.check(key).allowed).toBe(true);
-	// 上限後の新規キーは overflow バケットを共有する(1 件目は通り、2 件目以降は制限される)
-	expect(limiter.check("d").allowed).toBe(true);
-	expect(limiter.check("e").allowed).toBe(false);
+	for (const key of ["a", "b"]) expect(limiter.check(key).allowed).toBe(true);
+	// 上限に達したあとの新規キーは overflow バケットを共有する(1 件目は通り、2 件目以降は制限される)
+	expect(limiter.check("c").allowed).toBe(true);
+	expect(limiter.check("d").allowed).toBe(false);
+	for (let i = 0; i < 100; i++) limiter.check(`flood-${i}`);
+
+	expect(store.size).toBeLessThanOrEqual(3);
 	// 既存キーは引き続き独立して数える
 	expect(limiter.check("a").allowed).toBe(false);
 });
@@ -105,16 +111,48 @@ test("rate limiter pushes overlong keys into the shared bucket instead of storin
 	expect(limiter.check("y".repeat(1000)).allowed).toBe(false);
 });
 
-test("rate limiter prune stops at the first live window instead of scanning every key", () => {
+test("rate limiter prune visits only the expired windows and stops at the first live one", () => {
 	const clock = fakeClock();
-	const limiter = createRateLimiter({ limit: 5, windowMs: 1000, now: clock.now });
-	const keys = Array.from({ length: 2000 }, (_, i) => `k${i}`);
-	for (const key of keys) limiter.check(key);
+	let visited = 0;
+	class CountingMap extends Map<string, RateLimitWindow> {
+		override [Symbol.iterator](): MapIterator<[string, RateLimitWindow]> {
+			const inner = super[Symbol.iterator]();
+			return {
+				...inner,
+				next() {
+					const result = inner.next();
+					if (!result.done) visited += 1;
+					return result;
+				},
+				[Symbol.iterator]() {
+					return this;
+				},
+			} as MapIterator<[string, RateLimitWindow]>;
+		}
+	}
+	const store = new CountingMap();
+	const limiter = createRateLimiter({ limit: 5, windowMs: 1000, now: clock.now, store });
+	for (let i = 0; i < 100; i++) limiter.check(`old${i}`);
 	clock.advance(500);
-	limiter.check("fresh");
+	for (let i = 0; i < 100; i++) limiter.check(`live${i}`);
 	clock.advance(500);
 
-	// 先頭 2000 件は期限切れ、"fresh" は生存。掃除後も fresh のカウントは保たれる
-	expect(limiter.check("fresh").remaining).toBe(3);
-	expect(limiter.check("k0").remaining).toBe(4);
+	visited = 0;
+	limiter.check("trigger");
+
+	// 期限切れ 100 件 + 打ち切りの契機になる生存 1 件だけを走査し、残りの生存 99 件は読まない
+	expect(visited).toBe(101);
+	expect(store.size).toBe(101);
+});
+
+test("clientKey keys IPv6 clients by their /64 prefix", () => {
+	const key = (address: string) => clientKey(requestWith({ "x-forwarded-for": address }), 1);
+
+	expect(key("2001:db8:1:2:aaaa:bbbb:cccc:dddd")).toBe("2001:db8:1:2::/64");
+	expect(key("2001:DB8:1:2::1")).toBe("2001:db8:1:2::/64");
+	expect(key("2001:db8:1:2:ffff::")).toBe(key("2001:db8:1:2::9"));
+	expect(key("2001:db8:1:3::1")).not.toBe(key("2001:db8:1:2::1"));
+	expect(key("2001:db8::1")).toBe("2001:db8:0:0::/64");
+	expect(key("::1")).toBe("0:0:0:0::/64");
+	expect(key("::ffff:203.0.113.5")).toBe("203.0.113.5");
 });

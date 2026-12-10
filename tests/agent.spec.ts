@@ -1,5 +1,4 @@
 import { createChatAgent } from "@/lib/ai/agent";
-import { AGENT_TIMEOUT_MS, MAX_OUTPUT_TOKENS } from "@/lib/ai/limits";
 import { createToolCallingModel } from "./helpers/mockModel";
 
 const NOW = new Date("2026-01-02T03:04:05Z");
@@ -24,8 +23,6 @@ test("chat agent runs the getCurrentTime tool and then answers", async () => {
 test("chat agent bounds the per-request cost with output tokens and a timeout", () => {
 	const agent = createChatAgent(createToolCallingModel("getCurrentTime", {}, "ok"));
 
-	expect(agent.settings).toMatchObject({
-		maxOutputTokens: MAX_OUTPUT_TOKENS,
-		timeout: { totalMs: AGENT_TIMEOUT_MS },
-	});
+	// 値は spec REQ-105 から独立に固定する(定数を同時に変えたら、このテストと spec も更新が要る)
+	expect(agent.settings).toMatchObject({ maxOutputTokens: 2048, timeout: { totalMs: 60_000 } });
 });

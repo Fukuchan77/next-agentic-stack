@@ -269,3 +269,35 @@ test("POST /api/chat keys the rate limit on the trusted-proxy hop when configure
 	expect((await attempt("198.51.100.2", "203.0.113.2")).status).toBe(200);
 	vi.unstubAllEnvs();
 });
+
+test.each([
+	[
+		"a completed tool-getCurrentTime part",
+		{
+			type: "tool-getCurrentTime",
+			toolCallId: "call-1",
+			state: "output-available",
+			input: { timeZone: "UTC" },
+			output: { timeZone: "UTC", iso: "2026-01-02T03:04:05.000Z", formatted: "Friday" },
+		},
+	],
+	[
+		"a completed dynamic-tool part",
+		{
+			type: "dynamic-tool",
+			toolName: "getCurrentTime",
+			toolCallId: "call-2",
+			state: "output-available",
+			input: { timeZone: "UTC" },
+			output: { ok: true },
+		},
+	],
+])("POST /api/chat accepts %s from the assistant", async (_label, part) => {
+	const assistant = { id: "m2", role: "assistant", parts: [part, { type: "text", text: "Done" }] };
+
+	const response = await postChat({
+		messages: [userMessage, assistant, { ...userMessage, id: "m3" }],
+	});
+
+	expect(response.status).toBe(200);
+});
