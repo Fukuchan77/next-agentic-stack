@@ -1,5 +1,6 @@
 import { type InferAgentUIMessage, isStepCount, type LanguageModel, ToolLoopAgent } from "ai";
 import { type Clock, systemClock } from "@/lib/clock";
+import { AGENT_TIMEOUT_MS, MAX_OUTPUT_TOKENS } from "./limits";
 import { createGetCurrentTimeTool } from "./tools";
 
 export interface ChatAgentOptions {
@@ -20,6 +21,9 @@ export function createChatAgent(
 		},
 		// ツール呼び出しループの暴走を防ぐ上限
 		stopWhen: isStepCount(5),
+		// 1 リクエストあたりの費用上限を固定する(5 ステップ × MAX_OUTPUT_TOKENS、全体で AGENT_TIMEOUT_MS)
+		maxOutputTokens: MAX_OUTPUT_TOKENS,
+		timeout: { totalMs: AGENT_TIMEOUT_MS },
 	});
 }
 

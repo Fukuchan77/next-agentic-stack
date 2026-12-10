@@ -10,16 +10,16 @@
 		"node": ">=26.14.0"
 	},
 	"dependencies": {
-		"@ai-sdk/anthropic": "^4.0.115",
-		"@ai-sdk/openai": "^4.0.130",
-		"@ai-sdk/openai-compatible": "^3.0.100",
-		"@ai-sdk/react": "^4.0.196",
-		"ai": "^7.1.1",
+		"@ai-sdk/anthropic": "^4.0.119",
+		"@ai-sdk/openai": "^4.0.133",
+		"@ai-sdk/openai-compatible": "^3.0.103",
+		"@ai-sdk/react": "^4.0.199",
+		"ai": "^7.1.4",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
-		"lucide-react": "^1.88.0",
-		"next": "16.6.0-canary.4",
-		"radix-ui": "^1.8.2",
+		"lucide-react": "^1.89.0",
+		"next": "16.6.0-canary.10",
+		"radix-ui": "^1.8.4",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"tailwind-merge": "^3.7.3",
@@ -41,7 +41,7 @@
 		"jsdom": "^31.0.1",
 		"size-limit": "^14.3.0",
 		"tailwindcss": "^4.3.5",
-		"typescript": "7.2.0-dev.20261205.1",
+		"typescript": "7.2.0-dev.20261209.1",
 		"vitest": "^5.1.2"
 	},
 	"scripts": {

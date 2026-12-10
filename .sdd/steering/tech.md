@@ -22,7 +22,7 @@
 
 - **Server Components が既定** — データ取得と環境依存の解決をサーバーに置き、`"use client"` は
   ブラウザ状態または対話性が必要な末端に限定する。
-- **境界で strict に検証** — `/api/chat` は rate limit、body size、strict request schema の順で
+- **境界で strict に検証** — `/api/chat` は rate limit、(任意の)共有シークレット認証、body size、strict request schema の順で
   モデル呼び出し前に拒否し、環境変数とツール入力も Zod で検証する。
 - **クライアント共有定義は Zod 非依存** — provider の ID や label は plain TypeScript で共有し、
   サーバー側が必要な schema を組み立てる。

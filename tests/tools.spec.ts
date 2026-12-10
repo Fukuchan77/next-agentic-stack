@@ -1,3 +1,4 @@
+import type { z } from "zod";
 import { createGetCurrentTimeTool, getCurrentTime } from "@/lib/ai/tools";
 
 const NOW = new Date("2026-01-02T03:04:05Z");
@@ -23,4 +24,11 @@ test("getCurrentTime tool reads the time from the injected clock", async () => {
 	);
 
 	expect(result).toMatchObject({ timeZone: "UTC", iso: "2026-01-02T03:04:05.000Z" });
+});
+
+test("getCurrentTime tool rejects an overlong time zone", () => {
+	const inputSchema = createGetCurrentTimeTool(() => NOW).inputSchema as z.ZodType;
+
+	expect(inputSchema.safeParse({ timeZone: "a".repeat(65) }).success).toBe(false);
+	expect(inputSchema.safeParse({ timeZone: "Asia/Tokyo" }).success).toBe(true);
 });

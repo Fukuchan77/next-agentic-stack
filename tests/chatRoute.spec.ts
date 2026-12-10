@@ -141,3 +141,163 @@ test("POST /api/chat reads the rate limit from the environment", async () => {
 	expect(limited.status).toBe(429);
 	vi.unstubAllEnvs();
 });
+
+test.each([
+	[
+		"a user file part",
+		{
+			id: "m1",
+			role: "user",
+			parts: [{ type: "file", mediaType: "text/plain", url: "http://attacker.example/x" }],
+		},
+	],
+	[
+		"an assistant file part",
+		{
+			id: "m1",
+			role: "assistant",
+			parts: [{ type: "file", mediaType: "text/plain", url: "http://attacker.example/x" }],
+		},
+	],
+	[
+		"a reasoning-file part",
+		{
+			id: "m1",
+			role: "assistant",
+			parts: [
+				{ type: "reasoning-file", mediaType: "text/plain", url: "http://attacker.example/x" },
+			],
+		},
+	],
+	[
+		"a source-url part",
+		{
+			id: "m1",
+			role: "assistant",
+			parts: [{ type: "source-url", sourceId: "s", url: "http://attacker.example/x" }],
+		},
+	],
+	[
+		"a user tool part",
+		{
+			id: "m1",
+			role: "user",
+			parts: [
+				{ type: "tool-getCurrentTime", toolCallId: "t", state: "input-available", input: {} },
+			],
+		},
+	],
+])("POST /api/chat rejects %s without fetching anything", async (_label, message) => {
+	const response = await postChat({ messages: [userMessage, message] });
+
+	expect(response.status).toBe(400);
+	expect(resolveModel).not.toHaveBeenCalled();
+});
+
+test("POST /api/chat accepts the assistant part types the UI round-trips", async () => {
+	const assistant = {
+		id: "m2",
+		role: "assistant",
+		parts: [
+			{ type: "step-start" },
+			{ type: "reasoning", text: "hmm" },
+			{ type: "text", text: "Hi" },
+		],
+	};
+
+	const response = await postChat({
+		messages: [userMessage, assistant, { ...userMessage, id: "m3" }],
+	});
+
+	expect(response.status).toBe(200);
+});
+
+test("POST /api/chat requires the bearer secret when CHAT_API_SECRET is set", async () => {
+	vi.stubEnv("CHAT_API_SECRET", "s3cret-s3cret-s3cret");
+
+	const missing = await postChat({ messages: [userMessage] });
+	const wrong = await postChat({ messages: [userMessage] }, { authorization: "Bearer nope" });
+	const basic = await postChat(
+		{ messages: [userMessage] },
+		{ authorization: "Basic s3cret-s3cret-s3cret" },
+	);
+	const ok = await postChat(
+		{ messages: [userMessage] },
+		{ authorization: "Bearer s3cret-s3cret-s3cret" },
+	);
+
+	expect([missing.status, wrong.status, basic.status]).toEqual([401, 401, 401]);
+	expect(missing.headers.get("WWW-Authenticate")).toBe("Bearer");
+	expect(ok.status).toBe(200);
+	expect(resolveModel).toHaveBeenCalledTimes(1);
+	vi.unstubAllEnvs();
+});
+
+test("POST /api/chat rate-limits unauthorized attempts too", async () => {
+	vi.stubEnv("CHAT_API_SECRET", "s3cret-s3cret-s3cret");
+	vi.stubEnv("CHAT_RATE_LIMIT_MAX", "2");
+	const handler = createChatHandler({ now: () => NOW });
+	const attempt = () => handler(chatRequest({ messages: [userMessage] }));
+
+	expect([(await attempt()).status, (await attempt()).status, (await attempt()).status]).toEqual([
+		401, 401, 429,
+	]);
+	vi.unstubAllEnvs();
+});
+
+test("POST /api/chat does not let a spoofed X-Forwarded-For escape the rate limit", async () => {
+	vi.stubEnv("CHAT_RATE_LIMIT_MAX", "1");
+	const handler = createChatHandler({ now: () => NOW });
+	const attempt = (ip: string) =>
+		handler(chatRequest({ messages: [userMessage] }, { "x-forwarded-for": ip }));
+
+	expect((await attempt("198.51.100.1")).status).toBe(200);
+	expect((await attempt("198.51.100.2")).status).toBe(429);
+	vi.unstubAllEnvs();
+});
+
+test("POST /api/chat keys the rate limit on the trusted-proxy hop when configured", async () => {
+	vi.stubEnv("CHAT_RATE_LIMIT_MAX", "1");
+	vi.stubEnv("TRUSTED_PROXY_HOPS", "1");
+	const handler = createChatHandler({ now: () => NOW });
+	const attempt = (forged: string, real: string) =>
+		handler(chatRequest({ messages: [userMessage] }, { "x-forwarded-for": `${forged}, ${real}` }));
+
+	expect((await attempt("198.51.100.1", "203.0.113.1")).status).toBe(200);
+	// 先頭を変えても、実接続元(右端)が同じなら同じバケット
+	expect((await attempt("198.51.100.2", "203.0.113.1")).status).toBe(429);
+	expect((await attempt("198.51.100.2", "203.0.113.2")).status).toBe(200);
+	vi.unstubAllEnvs();
+});
+
+test.each([
+	[
+		"a completed tool-getCurrentTime part",
+		{
+			type: "tool-getCurrentTime",
+			toolCallId: "call-1",
+			state: "output-available",
+			input: { timeZone: "UTC" },
+			output: { timeZone: "UTC", iso: "2026-01-02T03:04:05.000Z", formatted: "Friday" },
+		},
+	],
+	[
+		"a completed dynamic-tool part",
+		{
+			type: "dynamic-tool",
+			toolName: "getCurrentTime",
+			toolCallId: "call-2",
+			state: "output-available",
+			input: { timeZone: "UTC" },
+			output: { ok: true },
+		},
+	],
+])("POST /api/chat accepts %s from the assistant", async (_label, part) => {
+	const assistant = { id: "m2", role: "assistant", parts: [part, { type: "text", text: "Done" }] };
+
+	const response = await postChat({
+		messages: [userMessage, assistant, { ...userMessage, id: "m3" }],
+	});
+
+	expect(response.status).toBe(200);
+});

@@ -26,6 +26,7 @@ export function createGetCurrentTimeTool(now: Clock = systemClock) {
 		inputSchema: z.object({
 			timeZone: z
 				.string()
+				.max(64)
 				.default("UTC")
 				.describe('IANA time zone name, e.g. "Asia/Tokyo" or "America/New_York"'),
 		}),

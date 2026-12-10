@@ -7,7 +7,7 @@ import { UserCard } from "@/sections/users/UserCard";
 export default async function HomePage() {
 	// 既定プロバイダを実行時の環境変数から決めるため、静的プリレンダーを避ける
 	await connection();
-	const { AI_PROVIDER } = parseAiEnv();
+	const { AI_PROVIDER, CHAT_API_SECRET } = parseAiEnv();
 	const users = await getUsers();
 
 	return (
@@ -20,7 +20,7 @@ export default async function HomePage() {
 					</li>
 				))}
 			</ul>
-			<Chat defaultProvider={AI_PROVIDER} />
+			<Chat defaultProvider={AI_PROVIDER} requiresAccessKey={Boolean(CHAT_API_SECRET)} />
 		</main>
 	);
 }

@@ -12,3 +12,9 @@ export const MAX_PARTS_PER_MESSAGE = 32;
 
 /** ユーザーが送る 1 テキストパートの最大文字数 */
 export const MAX_USER_TEXT_CHARS = 8000;
+
+/** エージェント 1 回の応答(1 ステップ)で生成する最大トークン数。1 リクエストの費用上限の一部 */
+export const MAX_OUTPUT_TOKENS = 2048;
+
+/** エージェント実行(ツールループ全体)の最大時間(ミリ秒) */
+export const AGENT_TIMEOUT_MS = 60_000;
