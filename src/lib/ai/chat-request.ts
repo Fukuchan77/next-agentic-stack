@@ -7,6 +7,18 @@ import {
 	MAX_USER_TEXT_CHARS,
 } from "./limits";
 
+// クライアントから受け付けるパート型の allow-list。`file` / `reasoning-file` / `source-url` を
+// 通すと、AI SDK が URL をサーバー側で取得する(DNS 経由の SSRF・大容量ダウンロード)ため拒否する。
+// UI(Chat.tsx)が実際に往復させる型だけを許可し、新しい型は理由とともにここへ足す。
+const USER_PART_TYPES: ReadonlySet<string> = new Set(["text"]);
+const ASSISTANT_PART_TYPES: ReadonlySet<string> = new Set([
+	"text",
+	"reasoning",
+	"step-start",
+	"tool-getCurrentTime",
+	"dynamic-tool",
+]);
+
 // パートの詳細(ツールパートの入出力など)は createAgentUIStreamResponse がツール定義と
 // 照合して検証するため、ここでは外形・件数・サイズの上限を検証する
 const partSchema = z.looseObject({ type: z.string().min(1) });
@@ -24,9 +36,17 @@ const messageSchema = z
 		parts: z.array(partSchema).min(1).max(MAX_PARTS_PER_MESSAGE),
 	})
 	.superRefine((message, ctx) => {
-		if (message.role !== "user") return;
+		const allowed = message.role === "user" ? USER_PART_TYPES : ASSISTANT_PART_TYPES;
 		message.parts.forEach((part, index) => {
-			if (part.type !== "text") return;
+			if (!allowed.has(part.type)) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["parts", index, "type"],
+					message: `Part type "${part.type.slice(0, 40)}" is not accepted for ${message.role} messages`,
+				});
+				return;
+			}
+			if (message.role !== "user" || part.type !== "text") return;
 			const result = textPartSchema.safeParse(part);
 			if (!result.success) {
 				ctx.addIssue({

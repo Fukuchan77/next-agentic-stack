@@ -33,3 +33,19 @@ test("parseAiEnv applies and coerces the chat rate limit settings", () => {
 	expect(parseAiEnv({ CHAT_RATE_LIMIT_MAX: "5" }).CHAT_RATE_LIMIT_MAX).toBe(5);
 	expect(() => parseAiEnv({ CHAT_RATE_LIMIT_MAX: "0" })).toThrow(/CHAT_RATE_LIMIT_MAX/);
 });
+
+test("parseAiEnv defaults to trusting no proxy and requiring no secret", () => {
+	const env = parseAiEnv({});
+
+	expect(env.TRUSTED_PROXY_HOPS).toBe(0);
+	expect(env.CHAT_API_SECRET).toBeUndefined();
+});
+
+test("parseAiEnv validates TRUSTED_PROXY_HOPS and CHAT_API_SECRET", () => {
+	expect(parseAiEnv({ TRUSTED_PROXY_HOPS: "2" }).TRUSTED_PROXY_HOPS).toBe(2);
+	expect(() => parseAiEnv({ TRUSTED_PROXY_HOPS: "-1" })).toThrow(/TRUSTED_PROXY_HOPS/);
+	expect(() => parseAiEnv({ TRUSTED_PROXY_HOPS: "99" })).toThrow(/TRUSTED_PROXY_HOPS/);
+	expect(() => parseAiEnv({ CHAT_API_SECRET: "short" })).toThrow(/CHAT_API_SECRET/);
+	expect(parseAiEnv({ CHAT_API_SECRET: "" }).CHAT_API_SECRET).toBeUndefined();
+	expect(parseAiEnv({ CHAT_API_SECRET: "a".repeat(16) }).CHAT_API_SECRET).toBe("a".repeat(16));
+});

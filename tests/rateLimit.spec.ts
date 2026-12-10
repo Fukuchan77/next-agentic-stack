@@ -1,4 +1,4 @@
-import { clientKey, createRateLimiter } from "@/lib/rate-limit";
+import { clientKey, createRateLimiter, UNTRUSTED_CLIENT_KEY } from "@/lib/rate-limit";
 
 function fakeClock(start = 0) {
 	let at = start;
@@ -33,10 +33,88 @@ test("rate limiter counts each key independently", () => {
 	expect(limiter.check("a").allowed).toBe(false);
 });
 
+function requestWith(headers: Record<string, string>) {
+	return new Request("http://localhost", { headers });
+}
+
+// 要件: クライアントが送る X-Forwarded-For では、レート制限のキーを選べてはならない
+test("clientKey ignores forwarding headers unless a trusted proxy count is configured", () => {
+	const spoofed = requestWith({ "x-forwarded-for": "198.51.100.7", "x-real-ip": "198.51.100.8" });
+
+	expect(clientKey(spoofed)).toBe(UNTRUSTED_CLIENT_KEY);
+	expect(clientKey(spoofed, 0)).toBe(UNTRUSTED_CLIENT_KEY);
+});
+
+test("clientKey takes the Nth address from the right, so a spoofed leading value is irrelevant", () => {
+	// 攻撃者が先頭に任意の値を入れても、信頼するプロキシが追記した右端の値は変わらない
+	const forged = (fake: string) => requestWith({ "x-forwarded-for": `${fake}, 203.0.113.1` });
+
+	expect(clientKey(forged("198.51.100.1"), 1)).toBe("203.0.113.1");
+	expect(clientKey(forged("198.51.100.2"), 1)).toBe("203.0.113.1");
+	expect(
+		clientKey(requestWith({ "x-forwarded-for": "198.51.100.3, 203.0.113.1, 10.0.0.1" }), 2),
+	).toBe("203.0.113.1");
+});
+
 test.each([
-	[{ "x-forwarded-for": "203.0.113.1, 10.0.0.1" }, "203.0.113.1"],
-	[{ "x-real-ip": "203.0.113.2" }, "203.0.113.2"],
-	[{}, "anonymous"],
-])("clientKey(%o) is %s", (headers, expected) => {
-	expect(clientKey(new Request("http://localhost", { headers }))).toBe(expected);
+	["a missing header", {}, 1],
+	["fewer addresses than trusted hops", { "x-forwarded-for": "203.0.113.1" }, 2],
+	["a non-IP value", { "x-forwarded-for": "not-an-ip" }, 1],
+	["an overlong value", { "x-forwarded-for": "a".repeat(5000) }, 1],
+])("clientKey falls back to the shared bucket for %s", (_label, headers, hops) => {
+	expect(clientKey(requestWith(headers), hops)).toBe(UNTRUSTED_CLIENT_KEY);
+});
+
+test("clientKey accepts IPv6 addresses", () => {
+	expect(clientKey(requestWith({ "x-forwarded-for": "2001:db8::1" }), 1)).toBe("2001:db8::1");
+});
+
+test("rate limiter caps the number of tracked keys and counts the excess in one shared bucket", () => {
+	const limiter = createRateLimiter({
+		limit: 1,
+		windowMs: 60_000,
+		now: fakeClock().now,
+		maxEntries: 3,
+	});
+
+	for (const key of ["a", "b", "c"]) expect(limiter.check(key).allowed).toBe(true);
+	// 上限後の新規キーは overflow バケットを共有する(1 件目は通り、2 件目以降は制限される)
+	expect(limiter.check("d").allowed).toBe(true);
+	expect(limiter.check("e").allowed).toBe(false);
+	// 既存キーは引き続き独立して数える
+	expect(limiter.check("a").allowed).toBe(false);
+});
+
+test("rate limiter frees capacity once windows expire", () => {
+	const clock = fakeClock();
+	const limiter = createRateLimiter({ limit: 1, windowMs: 1000, now: clock.now, maxEntries: 2 });
+
+	limiter.check("a");
+	limiter.check("b");
+	clock.advance(1000);
+
+	expect(limiter.check("c").allowed).toBe(true);
+	expect(limiter.check("d").allowed).toBe(true);
+	expect(limiter.check("c").allowed).toBe(false);
+});
+
+test("rate limiter pushes overlong keys into the shared bucket instead of storing them", () => {
+	const limiter = createRateLimiter({ limit: 1, windowMs: 1000, now: fakeClock().now });
+
+	expect(limiter.check("x".repeat(1000)).allowed).toBe(true);
+	expect(limiter.check("y".repeat(1000)).allowed).toBe(false);
+});
+
+test("rate limiter prune stops at the first live window instead of scanning every key", () => {
+	const clock = fakeClock();
+	const limiter = createRateLimiter({ limit: 5, windowMs: 1000, now: clock.now });
+	const keys = Array.from({ length: 2000 }, (_, i) => `k${i}`);
+	for (const key of keys) limiter.check(key);
+	clock.advance(500);
+	limiter.check("fresh");
+	clock.advance(500);
+
+	// 先頭 2000 件は期限切れ、"fresh" は生存。掃除後も fresh のカウントは保たれる
+	expect(limiter.check("fresh").remaining).toBe(3);
+	expect(limiter.check("k0").remaining).toBe(4);
 });

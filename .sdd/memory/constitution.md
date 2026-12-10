@@ -1,5 +1,11 @@
 <!--
 SYNC IMPACT REPORT
+Version Change: 1.0.0 → 1.1.0 (2026-12-10, spec 002-chat-api-abuse-hardening)
+Modified Principles:
+  - 1. 軽量スターターとしての責務分離: `/api/chat` の防御順序に任意の共有シークレット認証
+    （rate limit の後・body size の前）を追加し、上限の対象に出力トークンと実行時間を加えた。
+    既存の順序（rate limit → body size → schema）は変えていない。
+---- 1.0.0 (2026-10-03) ----
 Version Change: N/A → 1.0.0
 Modified Principles:
   - None (initial ratification)
@@ -123,9 +129,13 @@ Deferred Items:
   `node_modules/next/dist/docs/` の該当ガイドを確認しなければならない（MUST）。
 - UI は shadcn/ui（new-york）と Tailwind CSS v4 を標準とする。単純な選択 UI はラベル関連付けと
   E2E 操作性を保つため、`NativeSelect` を優先しなければならない（MUST）。
-- `/api/chat` の防御順序は rate limit、body size、strict request schema を維持し、モデル呼び出し前に
-  拒否しなければならない（MUST）。件数、文字数、バイト数、レート、エージェント反復回数には
-  明示的な上限がなければならない（MUST）。
+- `/api/chat` の防御順序は rate limit、（`CHAT_API_SECRET` 設定時のみ）共有シークレット認証、
+  body size、strict request schema を維持し、モデル呼び出し前に拒否しなければならない（MUST）。
+  件数、文字数、バイト数、レート、エージェント反復回数、1 ステップの出力トークン数、実行時間には
+  明示的な上限がなければならない（MUST）。クライアントが送るヘッダ（`X-Forwarded-For` 等）を
+  信頼境界の判断（レート制限のキー等）に使ってはならず（MUST NOT）、サーバーが取得する可能性のある
+  URL を含むパート（`file` / `source-url` 等）はリクエスト検証で allow-list により拒否しなければ
+  ならない（MUST）。
 - SDD は requirements、design、tasks の順に進め、requirements は人間の承認なしに後続段階へ進めては
   ならない（MUST NOT）。各 design と tasks は本 constitution の全 MUST 規則への適合を示さなければ
   ならない（MUST）。
@@ -148,6 +158,6 @@ Deferred Items:
 - **Review cadence**: constitution は、プレリリース技術の安定版移行、ハブとの責務変更、品質予算の
   変更、または新しい SDD feature の計画開始時に再確認しなければならない（MUST）。
 
-**Version**: 1.0.0 |
+**Version**: 1.1.0 |
 **Ratified**: 2026-10-03 |
-**Last amended**: 2026-10-03
+**Last amended**: 2026-12-10

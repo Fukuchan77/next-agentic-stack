@@ -12,20 +12,31 @@ import { cn } from "@/lib/utils";
 
 interface ChatProps {
 	defaultProvider: Provider;
+	/** サーバーが CHAT_API_SECRET を要求しているとき true。入力欄を出し、Bearer として送る */
+	requiresAccessKey?: boolean;
 }
 
-export function Chat({ defaultProvider }: ChatProps) {
+export function Chat({ defaultProvider, requiresAccessKey = false }: ChatProps) {
 	const [input, setInput] = useState("");
+	// シークレットはバンドルに含められないため、利用者が入力する。永続化せずメモリにだけ保持する
+	const [accessKey, setAccessKey] = useState("");
 	const [provider, setProvider] = useState<Provider>(defaultProvider);
 	const { messages, sendMessage, status, stop, error } = useChat<ChatAgentUIMessage>();
 	const providerSelectId = useId();
+	const accessKeyId = useId();
 	const isBusy = status === "submitted" || status === "streaming";
 
 	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const text = input.trim();
 		if (!text || isBusy) return;
-		sendMessage({ text }, { body: { provider } });
+		sendMessage(
+			{ text },
+			{
+				body: { provider },
+				headers: accessKey ? { Authorization: `Bearer ${accessKey}` } : undefined,
+			},
+		);
 		setInput("");
 	}
 
@@ -75,6 +86,22 @@ export function Chat({ defaultProvider }: ChatProps) {
 				<p role="alert" className="text-destructive">
 					Something went wrong. Check the server logs and your provider settings.
 				</p>
+			)}
+
+			{requiresAccessKey && (
+				<div className="flex items-center gap-2">
+					<label htmlFor={accessKeyId} className="text-sm text-muted-foreground">
+						Access key
+					</label>
+					<Input
+						id={accessKeyId}
+						type="password"
+						autoComplete="off"
+						className="flex-1"
+						value={accessKey}
+						onChange={(event) => setAccessKey(event.currentTarget.value)}
+					/>
+				</div>
 			)}
 
 			<form className="flex gap-2" onSubmit={handleSubmit}>

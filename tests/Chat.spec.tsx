@@ -89,3 +89,22 @@ test("Chat shows an alert on error", () => {
 
 	expect(screen.getByRole("alert")).toBeInTheDocument();
 });
+
+test("Chat hides the access key field unless the server requires one", () => {
+	render(<Chat defaultProvider="anthropic" />);
+
+	expect(screen.queryByLabelText("Access key")).not.toBeInTheDocument();
+});
+
+test("Chat sends the access key as a Bearer header when the server requires one", async () => {
+	const user = userEvent.setup();
+	render(<Chat defaultProvider="anthropic" requiresAccessKey />);
+
+	await user.type(screen.getByLabelText("Access key"), "s3cret");
+	await user.type(screen.getByLabelText("Message"), "Hello{Enter}");
+
+	expect(sendMessage).toHaveBeenCalledWith(
+		{ text: "Hello" },
+		{ body: { provider: "anthropic" }, headers: { Authorization: "Bearer s3cret" } },
+	);
+});

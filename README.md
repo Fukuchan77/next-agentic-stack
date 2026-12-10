@@ -87,11 +87,19 @@ mise run dev              # 開発サーバーを http://localhost:3000 で起�
 | 検査 | 上限 | 超過時 |
 | --- | --- | --- |
 | レート制限(クライアント IP ごと・固定ウィンドウ) | `CHAT_RATE_LIMIT_MAX` 回 / `CHAT_RATE_LIMIT_WINDOW_SECONDS` 秒(既定 20 回 / 60 秒) | `429` + `Retry-After` |
+| 共有シークレット(`CHAT_API_SECRET` 設定時のみ) | `Authorization: Bearer <secret>` | `401` |
 | ボディサイズ | 512 KiB | `413` |
-| リクエスト形状 | `z.strictObject`(useChat が送る `id` / `messages` / `trigger` / `messageId` / `provider` 以外は拒否)、`system` ロール拒否 | `400` |
+| リクエスト形状 | `z.strictObject`(useChat が送る `id` / `messages` / `trigger` / `messageId` / `provider` 以外は拒否)、`system` ロール拒否、part 型の allow-list(`file` / `source-url` などは拒否) | `400` |
 | 件数・長さ | メッセージ 50 件、1 メッセージ 32 パート、ユーザーテキスト 8,000 文字 | `400` |
 
 入力上限は [`src/lib/ai/limits.ts`](src/lib/ai/limits.ts) に集約しており、変更はコード変更(レビュー対象)で行います。レート制限はプロセス内メモリで数えるため、複数インスタンス / サーバーレスで厳密に制限する場合は Redis 等の共有ストアに置き換えてください。
+
+#### 公開デプロイ時の設定(必読)
+
+- **`TRUSTED_PROXY_HOPS`**: クライアントが送る `X-Forwarded-For` は偽装できるため、既定(`0`)ではヘッダを信用せず、全クライアントが 1 つのレート制限バケットを共有します(起動時に警告)。リバースプロキシの背後に置くときは、その段数を設定してください(Vercel / nginx 1 段なら `1`)。右から N 番目の値をクライアント IP として使います。
+- **`CHAT_API_SECRET`**(16 文字以上): 設定すると `/api/chat` は `Authorization: Bearer <secret>` を要求し、画面にアクセスキー入力欄が出ます(ブラウザのバンドルにシークレットは含まれません)。これは本物のユーザー認証ではなく入口の制限です。ユーザー単位の認証・RBAC はハブにあります。
+- **provider の支出上限**: 認証・レート制限を入れても課金の消費は完全には防げません。必ず Anthropic / OpenAI 側で月額の支出上限とアラートを設定してください。1 リクエストの上限は、1 ステップ 2,048 出力トークン × 最大 5 ステップ、実行時間 60 秒です(`src/lib/ai/limits.ts`)。
+- レートの状態キーは最大 10,000 件で頭打ちになり、超過分は 1 つのバケットを共有します。
 
 このテンプレートをベースに新規プロジェクトを作る場合は、`package.json` の `name` / `author` / `license`、`LICENSE` の著作者、`src/app/layout.tsx` の `metadata`、`src/app/favicon.ico` を更新してください。
 
@@ -132,7 +140,7 @@ src/
   lib/
     utils.ts                      # cn()(clsx + tailwind-merge)
     clock.ts                      # 現在時刻の注入点(Clock。テストで時刻を固定する)
-    rate-limit.ts                 # クライアントごとの固定ウィンドウ・レート制限
+    rate-limit.ts                 # クライアントごとの固定ウィンドウ・レート制限(キー数上限・信頼プロキシ段数)
   lib/ai/
     chat-handler.ts               # /api/chat の処理(レート制限 → 入力検証 → エージェント)
     chat-request.ts               # リクエストの strict スキーマとサイズ上限付き読み取り

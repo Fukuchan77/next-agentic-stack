@@ -2,6 +2,7 @@ import { createAgentUIStreamResponse } from "ai";
 import { type Clock, systemClock } from "@/lib/clock";
 import { clientKey, createRateLimiter, type RateLimiter } from "@/lib/rate-limit";
 import { createChatAgent } from "./agent";
+import { isAuthorized } from "./chat-auth";
 import { parseChatRequest } from "./chat-request";
 import { parseAiEnv } from "./env";
 import { resolveModel } from "./registry";
@@ -18,6 +19,7 @@ export interface ChatHandlerOptions {
  */
 export function createChatHandler({ now = systemClock, rateLimiter }: ChatHandlerOptions = {}) {
 	let limiter = rateLimiter;
+	let warnedUntrustedProxy = false;
 
 	return async function handlePost(request: Request): Promise<Response> {
 		const env = parseAiEnv();
@@ -27,8 +29,16 @@ export function createChatHandler({ now = systemClock, rateLimiter }: ChatHandle
 			now,
 		});
 
+		if (env.TRUSTED_PROXY_HOPS === 0 && !warnedUntrustedProxy) {
+			warnedUntrustedProxy = true;
+			console.warn(
+				"[chat] TRUSTED_PROXY_HOPS=0: X-Forwarded-For is ignored and all clients share one rate-limit bucket. " +
+					"Set TRUSTED_PROXY_HOPS to the number of reverse proxies in front of this app (e.g. 1 on Vercel).",
+			);
+		}
+
 		// ボディを読む前に弾き、LLM 呼び出し(= API 料金)の手前で止める
-		const rate = limiter.check(clientKey(request));
+		const rate = limiter.check(clientKey(request, env.TRUSTED_PROXY_HOPS));
 		const rateHeaders = {
 			"RateLimit-Limit": String(rate.limit),
 			"RateLimit-Remaining": String(rate.remaining),
@@ -38,6 +48,14 @@ export function createChatHandler({ now = systemClock, rateLimiter }: ChatHandle
 			return Response.json(
 				{ error: "Too many requests" },
 				{ status: 429, headers: { ...rateHeaders, "Retry-After": String(rate.resetSeconds) } },
+			);
+		}
+
+		// シークレット総当たりも上のレート制限の対象にするため、認証はレート制限の後に行う
+		if (!isAuthorized(request, env.CHAT_API_SECRET)) {
+			return Response.json(
+				{ error: "Unauthorized" },
+				{ status: 401, headers: { "WWW-Authenticate": "Bearer", ...rateHeaders } },
 			);
 		}
 
