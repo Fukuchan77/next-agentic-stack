@@ -34,13 +34,16 @@ Status values:
 | REQ-018 | 5.1 | Immediate | DES-3.3, DES-3.4, DES-3.9, DES-5.3, DES-5.4, DES-7 | T-1.1, T-3.1, T-3.2, T-3.3, T-4.2 | `tests/repo/beta-lane.spec.ts`; `tests/repo/check-updates.spec.ts` | `7cd7516` |
 | REQ-019 | 5.2 | Partial | DES-2.1, DES-3.1, DES-3.4, DES-3.9, DES-5.4, DES-5.5, DES-7 | T-1.2, T-3.1, T-3.2 | `tests/repo/beta-lane.spec.ts`; `tests/repo/check-updates.spec.ts` | `7cd7516` |
 | REQ-020 | 5.3 | Immediate | DES-3.3, DES-3.9, DES-5.3, DES-7 | T-1.1, T-3.3, T-4.2 | `tests/repo/beta-lane.spec.ts`; `tests/repo/check-updates.spec.ts` | `7cd7516` |
+| REQ-021 | 6.1 | Immediate | DES-3.10, DES-6.1 | T-6.1 | `tests/repo/beta-lane.spec.ts` (record contract) | pending (this PR) |
+| REQ-022 | 6.2 | Immediate | DES-3.1, DES-3.10, DES-6.1 | T-6.2 | `tests/repo/beta-lane.spec.ts` | pending (this PR) |
+| REQ-023 | 6.3 | Immediate | DES-3.10, DES-6.1 | T-6.2 | `tests/repo/beta-lane.spec.ts` | pending (this PR) |
 
-Coverage: 20/20 requirements have task links — 8 Immediate, 2 Partial, 10 Event-gated.
+Coverage: 23/23 requirements have task links — 11 Immediate, 2 Partial, 10 Event-gated.
 
 ## Design Links
 
 - `DES-2`: Architecture Overview; `DES-2.1`: Execution Phases
-- `DES-3.1`–`DES-3.9`: Components in plan order
+- `DES-3.1`–`DES-3.10`: Components in plan order
 - `DES-4`: Data Model
 - `DES-5.1`–`DES-5.6`: Interfaces / Contracts in plan order
 - `DES-6`: File Structure Plan

@@ -1,0 +1,64 @@
+# Node 27 alpha lane: informational only, it never blocks a merge (spec 001 Requirement 6).
+# This repository is the verification lane for runtimes newer than the hub's; the learning repos
+# (genai-lab-ts, from-genai-to-agentic-ai) keep stable pins and link here instead.
+name: node27-lane
+
+on:
+  pull_request:
+    paths:
+      - mise.node27.toml
+      - .github/workflows/node27-lane.yml
+  # Weekly, so a newer alpha or Next canary is noticed without a push.
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-node27:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # A red lane is a finding to record in docs/beta-lane/, not a failed merge gate.
+    continue-on-error: true
+    env:
+      MISE_ENV: node27
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Show Versions
+        run: node --version && pnpm exec next --version && pnpm exec tsc --version
+
+      - name: Lint
+        run: pnpm exec biome check .
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Unit Tests
+        run: pnpm exec vitest run
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Bundle Size
+        run: pnpm run size
+
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps chromium webkit
+
+      - name: E2E Tests
+        run: pnpm exec playwright test

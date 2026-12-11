@@ -127,6 +127,24 @@ switching to it and record the result under Requirement 1 if behavior differs fr
 
 [U] README の技術スタック表と WARNING 節 SHALL be kept in sync with the pinned versions.
 
+### Requirement 6: 先行 runtime(Node 27 alpha)の検証窓口
+
+2026-12-11 の決定(ハブ `docs/dependency-policy.md` §9.7)。学習リポジトリ(`genai-lab-ts`、`from-genai-to-agentic-ai`)は
+stable 固定の一本道にし、Node 27 alpha のような先行 runtime の検証は本リポジトリに集約する。
+
+#### 6.1 (REQ-021)
+
+[U] 本リポジトリ SHALL provide an informational Node 27 alpha lane: `mise.node27.toml`（`MISE_ENV=node27` で `node` だけを上書きし、
+exact・公開から 24 時間以上の版に固定する）と、`continue-on-error` の CI ジョブ `node27-lane.yml`（合否を決めない。週 1 回も実行する）。
+#### 6.2 (REQ-022)
+
+[E] WHEN the lane is run（手動、CI、または新しい Node 27 alpha・Next canary の公開後）, the starter SHALL record the result, including failures,
+in `docs/beta-lane/` under Requirement 1（判定は三値、E2E が起動しない場合も省略しない）。
+#### 6.3 (REQ-023)
+
+[U] 先行 runtime を採用するかどうかは、ハブと各学習リポジトリが決める。本リポジトリは証拠を記録するところまでとし、
+学習リポジトリには同じレーンを置かない。
+
 ## Out of Scope
 
 - 認証・RBAC・耐久ワークフロー・承認フロー・RAG・Python API レーンの実装（ハブにある）

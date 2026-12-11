@@ -28,6 +28,10 @@
   (検証記録: [docs/beta-lane/2026-10-03-shadcn-tailwind.md](docs/beta-lane/2026-10-03-shadcn-tailwind.md))。
   shadcn/ui + Tailwind を最新の React / Next.js canary / TS 7 の
   組み合わせで先に検証する場としても使います。
+- 先行 runtime(Node 27 alpha など)の検証も、2026-12-11 から本リポジトリに集約しました。学習用の
+  `genai-lab-ts` と `from-genai-to-agentic-ai` は stable 固定の一本道にし、先行版の結果はここへのリンクで案内します。
+  レーンは `mise.node27.toml`(`MISE_ENV=node27`)と CI の `node27-lane.yml`(情報用、合否を決めない)で、
+  記録は [docs/beta-lane/2026-12-11-node27-alpha.md](docs/beta-lane/2026-12-11-node27-alpha.md) にあります。
 - 本番相当の機能(認証・RBAC・耐久ワークフロー・承認フロー・RAG・Python API レーン)はハブにあります。
   本リポジトリは軽量なスターターのままにして、それらを複製しません。
 

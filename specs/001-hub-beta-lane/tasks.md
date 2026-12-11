@@ -7,7 +7,7 @@ Conventions:
 - `- [ ]` pending, `- [x]` done, `- [ ]*` optional/deferrable test.
 - `(P)` = safe to run in parallel (no dependency, disjoint boundary).
 - Every task (major and sub) declares `_Boundary:_` and `_Depends:_`.
-- Requirement coverage lists numeric IDs only, comma-separated. The stable `REQ-###` for each numeric ID is declared in spec.md (1.1 = REQ-001 … 5.3 = REQ-020).
+- Requirement coverage lists numeric IDs only, comma-separated. The stable `REQ-###` for each numeric ID is declared in spec.md (1.1 = REQ-001 … 6.3 = REQ-023).
 - `_Traces:_` carries stable link IDs used by `traceability.md` and `/sdd-impact`. `DES-#.#` IDs are declared in plan.md headings.
 - Event-gated requirements are covered here only by their entry criteria, evidence contract, and deferral guard. Their product/probe files require a plan amendment and design re-approval before later task generation.
 
@@ -192,3 +192,28 @@ _Traces:_ REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, DES-3.5, DES-5.5, DES-5.6
 
 - 部品側の変更は不要だった（2.4 の対象なし）。primitive の世代差は starter の `card.tsx` への追加で吸収した。
 - `ToolExecution` の `output-denied` は `errorText` なしだと「完了」badge になる。記録の「ハブへ持ち込むときの注意」でハブへ報告する。
+
+---
+
+## 6. Node 27 alpha lane（DES-6.1 Amendment 2、2026-12-11）
+
+_Boundary:_ plan DES-6.1 Amendment 2 の file 表（`mise.node27.toml`、`.github/workflows/node27-lane.yml`、`docs/beta-lane/2026-12-11-node27-alpha.md`、`docs/beta-lane/README.md`）
+_Depends:_ 4.2
+_Requirements:_ 6.1, 6.2, 6.3
+_Traces:_ REQ-021, REQ-022, REQ-023, DES-3.10, DES-6.1
+
+- [x] 6.1 `mise.node27.toml` と情報用 CI ジョブを追加する
+  _Boundary:_ `mise.node27.toml`, `.github/workflows/node27-lane.yml`
+  _Depends:_ none
+  _Requirements:_ 6.1
+  _Traces:_ REQ-021, DES-3.10, DES-6.1
+- [x] 6.2 alpha.0.3.0 で gate を実行し、失敗を含む日付付き記録と索引を残す
+  _Boundary:_ `docs/beta-lane/2026-12-11-node27-alpha.md`, `docs/beta-lane/README.md`
+  _Depends:_ 6.1
+  _Requirements:_ 6.2, 6.3
+  _Traces:_ REQ-022, REQ-023, DES-3.10, DES-6.1
+
+### Implementation Notes
+
+- 実行環境に mise の版取得先がなく、Node 27 は nodejs.org の tarball で実行した（記録の測定限界に書いた）。
+- E2E は Node 27 alpha.0.3.0 でも `next dev` が落ちて開始できない。判定は未解消で、次の alpha・canary で再実行する。
