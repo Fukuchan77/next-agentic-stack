@@ -25,6 +25,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # JavaScript/TypeScript はインタプリタ言語のため build-mode: none で解析する
       # (next build を実行する必要はない)
