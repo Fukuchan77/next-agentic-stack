@@ -128,6 +128,14 @@ flowchart TD
 - **Does NOT own**: 公開直後の採用、自動 version write、予算緩和、複数 major の同時変更。
 - **Requirements**: 5.1, 5.2, 5.3
 
+### Node27AlphaLane (DES-3.10)
+
+- **Responsibility**: Node 27 alpha のような先行 runtime で starter の gate を隔離して実行し、結果を記録する（DES-6.1 Amendment 2）。
+- **Public interface**: `mise.node27.toml`（`MISE_ENV=node27`）、`.github/workflows/node27-lane.yml`、`docs/beta-lane/` の日付付き record。
+- **Owns**: レーンの版固定、情報用 CI ジョブ、失敗を含む記録。
+- **Does NOT own**: Node 27 の採否（ハブと学習リポジトリが決める）、学習リポジトリの版、必須 CI。
+- **Requirements**: 6.1, 6.2, 6.3
+
 ## Data Model (DES-4)
 
 永続 database は追加しない。Markdown と script output が contract data である。
@@ -353,6 +361,21 @@ Entry condition は成立した。ハブ `main` には 2026-10-04 に `apps/web/
 - **予算**: 240 kB JS / 6 kB CSS は緩和しない。agent-ui の Tailwind utility は `src/` 走査で通常 build の CSS に入るため、CSS 予算超過は 2.3 未解消として記録して止める（DES-7）。
 - **Vitest 対象**: copied tests は既存の jsdom project が拾う path（`tests/**`）に置く。拾われない場合は `vitest.config.ts` の変更を本表に追加する amendment に戻る。
 
+#### Amendment 2: Node 27 alpha lane（2026-12-11）
+
+Entry condition は 2026-12-11 の決定（学習リポジトリから先行 runtime の検証を本リポジトリへ集約する。ハブ `docs/dependency-policy.md` §9.7）。Node 27 alpha は
+`genai-lab-ts` の overlay レーンで 2026-11-23 から検証されており、本リポジトリへ同じ方式を移す。product code は変えない。design approval は本改訂で取り消し、再承認後に tasks を生成する。
+
+| File | Create/Modify | Responsibility |
+|------|---------------|----------------|
+| `mise.node27.toml` | Create | `[tools] node` だけを exact の Node 27 alpha（公開から 24 時間以上）に上書きする。他の tool は `mise.toml` のまま。 |
+| `.github/workflows/node27-lane.yml` | Create | `MISE_ENV=node27` で biome・typecheck・Vitest・build・size・E2E を実行する。`continue-on-error: true`、週 1 回と手動、`mise.node27.toml` 変更時の PR で動く。必須チェックには入れない。 |
+| `docs/beta-lane/2026-12-11-node27-alpha.md` | Create | 日付付き verification record（TEMPLATE contract。alpha.0.3.0 の gate 結果と E2E 失敗、`genai-lab-ts` の初回記録との関係）。 |
+| `docs/beta-lane/README.md` | Modify | 検証記録の索引に 1 行、待機中の確認事項に Node 27 の再実行を追加する。 |
+
+- **Component**: Node27AlphaLane（DES-3.10）。Responsibility は先行 runtime の隔離実行と記録。Does NOT own は採否の判断と、学習リポジトリの版。
+- **Requirements**: 6.1, 6.2, 6.3。
+
 ## Error Handling & Edge Cases (DES-7)
 
 - record filename が日付規則に合わない → index 対象にせず成功させるのではなく、beta-lane 配下の未認識 Markdown として test failure にする（1.1）。
@@ -422,3 +445,6 @@ Entry condition は成立した。ハブ `main` には 2026-10-04 に `apps/web/
 | 5.1 | BetaTriggerReporter, BetaLaneRepositoryTest, StableChannelEvaluator |
 | 5.2 | BetaTriggerReporter, StableChannelEvaluator, BetaLaneRecordContract |
 | 5.3 | StableChannelEvaluator, BetaLaneRepositoryTest |
+| 6.1 | Node27AlphaLane |
+| 6.2 | Node27AlphaLane, BetaLaneRecordContract |
+| 6.3 | Node27AlphaLane |
