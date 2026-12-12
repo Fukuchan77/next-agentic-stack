@@ -212,6 +212,8 @@ push のたびに GitHub Actions で以下を実行します。
 
 - **lint**:`biome check` + `pnpm typecheck`(`next typegen` + `tsc`)/ gitleaks(secret-scan)
 - **tests**:`vitest run --coverage`(unit)/ `size-limit`(bundle)/ Playwright(e2e)
+- **codeql**:`codeql.yml`(push / PR / 週次)が CodeQL で静的解析する
+- **node27-lane**:`node27-lane.yml`(週次 + 手動 + 対象ファイルの PR)は Node 27 alpha の情報用レーンで、合否はマージを止めない
 - **security**:`pnpm audit`(push 時の `tests.yml` に加え、既知 CVE は lockfile が変わらなくても新規公開されるため `security-daily.yml` が毎日実行)
 
 ## 🤖 AI コーディングエージェント向け
