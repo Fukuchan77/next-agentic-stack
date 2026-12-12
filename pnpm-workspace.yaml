@@ -6,7 +6,7 @@
 # 緊急のセキュリティパッチを例外にしたい場合は minimumReleaseAgeExclude を使う。
 minimumReleaseAge: 1440
 
-# プレリリース版(TypeScript 7.2 nightly / Next.js 16.6 canary / Playwright 1.66 alpha)は
+# プレリリース版(TypeScript 7.2 nightly / Next.js 16.6 canary / Playwright 1.67 alpha)は
 # package.json で「公開から 24 時間以上経過した」特定バージョンに固定しており、
 # minimumReleaseAgeExclude による例外は設けていない。更新時も同じ条件で選ぶこと。
 
