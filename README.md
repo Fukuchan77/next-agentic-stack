@@ -48,14 +48,14 @@
 | バリデーション | [Zod](https://zod.dev) | 4.6 |
 | Lint / Format | [Biome](https://biomejs.dev) | 2.5 |
 | 単体テスト | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) | 5.0 |
-| E2E テスト | [Playwright](https://playwright.dev)(Chromium / WebKit) | 1.66(alpha) |
+| E2E テスト | [Playwright](https://playwright.dev)(Chromium / WebKit) | 1.67(alpha) |
 | UI / スタイル | [shadcn/ui](https://ui.shadcn.com)(new-york)+ [Tailwind CSS](https://tailwindcss.com)(`@tailwindcss/postcss`) | — / 4.3 |
 | ツール/タスク管理 | [mise](https://mise.jdx.dev)(Node / pnpm バージョン + タスクランナー) | — |
 | バンドルサイズ監視 | [size-limit](https://github.com/ai/size-limit) | 14 |
 | シークレットスキャン | [gitleaks](https://github.com/gitleaks/gitleaks) | 8.30 |
 
 > [!WARNING]
-> TypeScript 7.2 nightly / Next.js 16.6 canary / Playwright 1.66 alpha を、
+> TypeScript 7.2 nightly / Next.js 16.6 canary / Playwright 1.67 alpha を、
 > `package.json` で**特定バージョンに exact pin**して使用しています。stable の検知は自動切替ではなく、
 > 公開から 24 時間経過後に隔離評価を始める合図です([評価手順](#-プレリリース版の更新))。
 
@@ -198,7 +198,7 @@ registry の HTTP error、取得例外、不正 JSON が一件でもあれば、
 
 ## 🔁 プレリリース版の更新
 
-TypeScript 7.2 / Next.js 16.6 / Playwright 1.66 に対応する stable が表示されても、直接切り替えません。
+TypeScript 7.2 / Next.js 16.6 / Playwright 1.67 に対応する stable が表示されても、直接切り替えません。
 
 1. `mise run outdated` で候補が公開から 24 時間以上経過していることを確認する。
 2. 一つの依存だけを対象にした隔離変更を作り、プレリリース構成の baseline と stable 候補を比較する。
