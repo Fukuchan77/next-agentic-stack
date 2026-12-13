@@ -1,4 +1,4 @@
-# Node 27 alpha lane: informational only, it never blocks a merge (spec 001 Requirement 6).
+# Node 27 alpha lane: informational only, it never blocks a merge.
 # This repository is the verification lane for runtimes newer than the hub's; the learning repos
 # (genai-lab-ts, from-genai-to-agentic-ai) keep stable pins and link here instead.
 name: node27-lane

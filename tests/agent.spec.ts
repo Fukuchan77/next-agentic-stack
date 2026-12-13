@@ -23,6 +23,6 @@ test("chat agent runs the getCurrentTime tool and then answers", async () => {
 test("chat agent bounds the per-request cost with output tokens and a timeout", () => {
 	const agent = createChatAgent(createToolCallingModel("getCurrentTime", {}, "ok"));
 
-	// 値は spec REQ-105 から独立に固定する(定数を同時に変えたら、このテストと spec も更新が要る)
+	// 値は定数から独立に固定する(定数を同時に変えたら、このテストも更新が要る)
 	expect(agent.settings).toMatchObject({ maxOutputTokens: 2048, timeout: { totalMs: 60_000 } });
 });
