@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { ToolExecution } from "@/components/agent-ui/ToolExecution";
 
 /**
- * Unit tests for `ToolExecution` (spec 009 task 1.5 / DES-1.3).
+ * Unit tests for `ToolExecution`.
  *
  * ToolExecution is a pure presentation component that maps AI SDK tool
  * part state (call / partial-call / result / error / approval-requested)
@@ -32,7 +32,7 @@ describe("ToolExecution — running / call state", () => {
 		expect(screen.getByText(/実行中|実行/)).not.toBeNull();
 	});
 
-	// AI SDK v7 states (task 3.2 migration)
+	// AI SDK v7 states
 	test("renders a call state indicator for AI SDK v7 'input-streaming' state", () => {
 		render(<ToolExecution toolName="send-email" state="input-streaming" />);
 		expect(screen.getByText(/実行中|実行/)).not.toBeNull();
@@ -44,7 +44,7 @@ describe("ToolExecution — running / call state", () => {
 	});
 });
 
-describe("ToolExecution — AI SDK v7 output states (task 3.2)", () => {
+describe("ToolExecution — AI SDK v7 output states", () => {
 	test("renders a result indicator for AI SDK v7 'output-available' state", () => {
 		render(<ToolExecution toolName="send-email" state="output-available" output='{"ok":true}' />);
 		expect(screen.getByText(/完了/)).not.toBeNull();

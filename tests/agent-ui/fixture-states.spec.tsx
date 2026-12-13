@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { ToolExecution } from "@/components/agent-ui/ToolExecution";
 
 /**
- * Starter-owned gap fill for spec 001 requirement 2.2 (plan DES-6.1 Amendment 1).
+ * Starter-owned gap fill for the five states the hub tests do not cover.
  *
  * The copied hub tests cover pending approval, tool result and streaming, but
  * only smoke-test the approved state and never render a denied tool part.

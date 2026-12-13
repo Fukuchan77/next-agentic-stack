@@ -1,5 +1,10 @@
 <!--
 SYNC IMPACT REPORT
+Version Change: 1.1.0 → 1.2.0 (2026-12-13)
+Modified Sections:
+  - Governance: spec 参照規則を追加した。完了した spec は `specs/archive/` へ移し、成果物のコード・設定・文書は spec を参照しない。
+    機械検証は `tests/repo/no-spec-references.spec.ts`。AGENTS.md に同じ規則を書いた。
+---- 1.1.0 (2026-12-10, spec 002-chat-api-abuse-hardening) ----
 Version Change: 1.0.0 → 1.1.0 (2026-12-10, spec 002-chat-api-abuse-hardening)
 Modified Principles:
   - 1. 軽量スターターとしての責務分離: `/api/chat` の防御順序に任意の共有シークレット認証
@@ -155,9 +160,10 @@ Deferred Items:
 - **Compliance review**: `/sdd-plan` は各 MUST 原則の適合表を作成し、`/sdd-analyze` とコードレビューは
   違反を重大問題として扱う。変更完了時には適用可能な品質ゲートの結果を記録しなければならない
   （MUST）。
+- **Spec reference rule** (1.2.0): (R-A) 完了した spec は `specs/archive/` へ移し、各 spec の `ARCHIVED.md` で参照不要であることを明示する（MUST）。(R-B) コード・設定・文書は spec のパス、番号、要件 ID を参照してはならない（MUST）。必要な情報は文書に書く。例外は `specs/` と `.sdd/` の記録と、`tests/repo/no-spec-references.spec.ts` 自身。このテストが機械検証する。
 - **Review cadence**: constitution は、プレリリース技術の安定版移行、ハブとの責務変更、品質予算の
   変更、または新しい SDD feature の計画開始時に再確認しなければならない（MUST）。
 
-**Version**: 1.1.0 |
+**Version**: 1.2.0 |
 **Ratified**: 2026-10-03 |
-**Last amended**: 2026-12-10
+**Last amended**: 2026-12-13

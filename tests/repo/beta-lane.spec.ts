@@ -34,7 +34,7 @@ const templateHeaderLines = [
 	"# <検証トピック>",
 	"- 対象ハブコミット: `<ハブ main の 7〜40 桁の commit hash>`",
 	"- 検証したコミット: `<本リポジトリの 7〜40 桁の commit hash>`",
-	"- 対象の据え置き: <`docs/dependency-policy.md §8.1 <行名・障害>` | `ADR-<番号> <具体的な採用障害>` | `spec <番号> <具体的な採用障害>`>",
+	"- 対象の据え置き: <`docs/dependency-policy.md §8.1 <行名・障害>` | `ADR-<番号> <具体的な採用障害>` | `hub PR #<番号> <具体的な採用障害>`>",
 	"- 判定: <解消 | 部分解消 | 未解消>",
 	"- 未解決事項: <未解決事項の要約。ない場合は「なし」>",
 ] as const;
@@ -78,9 +78,9 @@ function isConcreteHold(value: string | undefined): boolean {
 	const hold = value?.trim().replace(/[。．.]+$/, "");
 	if (!hold || hold === "該当なし" || /該当なし/.test(hold)) return false;
 	return (
-		/docs\/dependency-policy\.md\s+§8\.1\s+\S.{2,}/.test(hold) ||
+		/docs\/dependency-policy\.md\s+§\d+(?:\.\d+)*\s+\S.{2,}/.test(hold) ||
 		/\bADR-\d+\b\s+.+\S/i.test(hold) ||
-		/\bspec\s+`?\d+`?\s+.+\S/i.test(hold)
+		/(?:hub|ハブ)\s+PR\s+#\d+\s+.+\S/i.test(hold)
 	);
 }
 
@@ -117,7 +117,7 @@ function validateRecord(fileName: string, markdown: string): string[] {
 	const hold = metadata[2]?.replace(/^- 対象の据え置き: /, "");
 	if (!isConcreteHold(hold)) {
 		errors.push(
-			`${fileName}: 対象の据え置きは §8.1、ADR、spec の具体的な障害を参照する必要があります`,
+			`${fileName}: 対象の据え置きは §8.1、ADR、hub PR の具体的な障害を参照する必要があります`,
 		);
 	}
 
@@ -298,11 +298,11 @@ function validateIndex(index: string, recordFiles: string[]): string[] {
 			continue;
 		}
 		const isConcreteConsumer =
-			/^(?:未取り込み|(?:hub|ハブ) spec `?\d{3}`?(?:\s+.+)?|(?:hub|ハブ) PR #\d+(?:\s+.+)?|https:\/\/github\.com\/Fukuchan77\/vaz-agentic-ai-next\/pull\/\d+)$/i.test(
+			/^(?:未取り込み|(?:hub|ハブ) ADR-\d{4}(?:\s+.+)?|(?:hub|ハブ) PR #\d+(?:\s+.+)?|https:\/\/github\.com\/Fukuchan77\/vaz-agentic-ai-next\/pull\/\d+)$/i.test(
 				row[3],
 			);
 		if (!isConcreteConsumer) {
-			errors.push("索引の取り込み先は hub spec/PR または 未取り込み である必要があります");
+			errors.push("索引の取り込み先は hub ADR/PR または 未取り込み である必要があります");
 		}
 	}
 	for (const target of linkedTargets) {
@@ -557,7 +557,7 @@ TypeScript 7.1 / Next.js 16.4 / Playwright 1.64`;
 
 	test.each([
 		"未取り込み",
-		"hub spec `009` R1-R4",
+		"hub ADR-0008",
 		"ハブ PR #123",
 		"https://github.com/Fukuchan77/vaz-agentic-ai-next/pull/123",
 	])("具体的な consumer %s を受け入れる", (consumer) => {
@@ -565,27 +565,27 @@ TypeScript 7.1 / Next.js 16.4 / Playwright 1.64`;
 | --- | --- | --- | --- | --- |
 | 2026-10-04 | Probe | Passed | ${consumer} | [record](2026-10-04-probe.md) |
 
-| トリガー | 対応要件 | 確認方法 | 最終確認日 |
+| トリガー | 対象 | 確認方法 | 最終確認日 |
 | --- | --- | --- | --- |
-| \`openapi-typescript\` の TS 7 対応 release note | 3.1 | release | 2026-10-03 |
-| ハブへの agent-ui source の着地 | 2.1 | hub | 2026-10-03 |
-| Node 26 Active LTS | 4.1 | node | 2026-10-03 |`;
+| \`openapi-typescript\` の TS 7 対応 release note | TS 7 | release | 2026-10-03 |
+| ハブへの agent-ui source の着地 | agent-ui | hub | 2026-10-03 |
+| Node 26 Active LTS | Node 26 | node | 2026-10-03 |`;
 		expect(validateIndex(index, ["2026-10-04-probe.md"])).toEqual([]);
 	});
 
 	test("具体的でない index consumer を拒否する", () => {
-		for (const consumer of ["local spec", "PR someday", "not a spec"]) {
+		for (const consumer of ["local note", "PR someday", "not a PR"]) {
 			const index = `| 日付 | トピック | 結論 | 取り込み先 | 記録 |
 | --- | --- | --- | --- | --- |
 | 2026-10-04 | Probe | Passed | ${consumer} | [record](2026-10-04-probe.md) |
 
-| トリガー | 対応要件 | 確認方法 | 最終確認日 |
+| トリガー | 対象 | 確認方法 | 最終確認日 |
 | --- | --- | --- | --- |
-| \`openapi-typescript\` の TS 7 対応 release note | 3.1 | release | 2026-10-03 |
-| ハブへの agent-ui source の着地 | 2.1 | hub | 2026-10-03 |
-| Node 26 Active LTS | 4.1 | node | 2026-10-03 |`;
+| \`openapi-typescript\` の TS 7 対応 release note | TS 7 | release | 2026-10-03 |
+| ハブへの agent-ui source の着地 | agent-ui | hub | 2026-10-03 |
+| Node 26 Active LTS | Node 26 | node | 2026-10-03 |`;
 			expect(validateIndex(index, ["2026-10-04-probe.md"])).toContain(
-				"索引の取り込み先は hub spec/PR または 未取り込み である必要があります",
+				"索引の取り込み先は hub ADR/PR または 未取り込み である必要があります",
 			);
 		}
 	});
@@ -593,7 +593,7 @@ TypeScript 7.1 / Next.js 16.4 / Playwright 1.64`;
 	test.each([
 		"docs/dependency-policy.md §8.1 typescript 6.x",
 		"ADR-0008 agent-ui source landing が未完了",
-		"hub spec `009` agent-ui import closure が未確定",
+		"hub PR #216 agent-ui import closure が未確定",
 	])("具体的な hold reference %s を受け入れる", (hold) => {
 		const valid = validRecordFixture.replace("docs/dependency-policy.md §8.1 typescript 6.x", hold);
 		expect(validateRecord("2026-10-04-probe.md", valid)).toEqual([]);
@@ -605,16 +605,16 @@ TypeScript 7.1 / Next.js 16.4 / Playwright 1.64`;
 		"docs/dependency-policy.md §8.1 x",
 		"ADR",
 		"ADR-0008",
-		"spec",
-		"spec `009`",
-		"spec 該当なし",
+		"hub PR",
+		"hub PR #216",
+		"hub PR 該当なし",
 	])("曖昧な hold reference %s を拒否する", (hold) => {
 		const invalid = validRecordFixture.replace(
 			"docs/dependency-policy.md §8.1 typescript 6.x",
 			hold,
 		);
 		expect(validateRecord("2026-10-04-probe.md", invalid)).toContain(
-			"2026-10-04-probe.md: 対象の据え置きは §8.1、ADR、spec の具体的な障害を参照する必要があります",
+			"2026-10-04-probe.md: 対象の据え置きは §8.1、ADR、hub PR の具体的な障害を参照する必要があります",
 		);
 	});
 
@@ -623,17 +623,17 @@ TypeScript 7.1 / Next.js 16.4 / Playwright 1.64`;
 | --- | --- | --- | --- | --- |
 | 2026-10-04 | Probe | Passed | 後で対応 | [record](../wrong/2026-10-04-probe.md) |
 
-| トリガー | 対応要件 | 確認方法 | 最終確認日 |
+| トリガー | 対象 | 確認方法 | 最終確認日 |
 | --- | --- | --- | --- |
-| \`openapi-typescript\` の TS 7 対応 release note | 3.1 | release | 2026-10-03 |
-| ハブへの agent-ui source の着地 | 2.1 | hub | 2026-10-03 |
-| Node 26 Active LTS | 4.1 | node | 2026-10-03 |`;
+| \`openapi-typescript\` の TS 7 対応 release note | TS 7 | release | 2026-10-03 |
+| ハブへの agent-ui source の着地 | agent-ui | hub | 2026-10-03 |
+| Node 26 Active LTS | Node 26 | node | 2026-10-03 |`;
 		const errors = validateIndex(index, ["2026-10-04-probe.md"]);
 		expect(errors).toContain(
 			"../wrong/2026-10-04-probe.md は同じ directory の record link ではありません",
 		);
 		expect(errors).toContain(
-			"索引の取り込み先は hub spec/PR または 未取り込み である必要があります",
+			"索引の取り込み先は hub ADR/PR または 未取り込み である必要があります",
 		);
 	});
 
@@ -643,7 +643,7 @@ TypeScript 7.1 / Next.js 16.4 / Playwright 1.64`;
 			"該当なし。",
 		);
 		expect(validateRecord("2026-10-04-probe.md", invalid)).toContain(
-			"2026-10-04-probe.md: 対象の据え置きは §8.1、ADR、spec の具体的な障害を参照する必要があります",
+			"2026-10-04-probe.md: 対象の据え置きは §8.1、ADR、hub PR の具体的な障害を参照する必要があります",
 		);
 	});
 

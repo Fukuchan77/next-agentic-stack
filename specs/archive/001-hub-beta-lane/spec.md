@@ -11,8 +11,8 @@ TypeScript 6 / Node 24 LTS / Next.js 安定版に留まる。本リポジトリ�
 
 | 記録 | 結論 | ハブ側 |
 |---|---|---|
-| [shadcn/ui + Tailwind CSS v4](../../docs/beta-lane/2026-10-03-shadcn-tailwind.md) | ハブと同じ版でも通る。CSS は brotli 3.89 kB | ハブ spec `009` R1〜R4 で移行 |
-| [TypeScript 7 と compiler API](../../docs/beta-lane/2026-10-03-ts7-compiler-api.md) | `next typegen` は通る。`openapi-typescript` は TS 6 を別パッケージに閉じ込めれば通る | ハブ spec `009` R5 で取り込み |
+| [shadcn/ui + Tailwind CSS v4](../../../docs/beta-lane/2026-10-03-shadcn-tailwind.md) | ハブと同じ版でも通る。CSS は brotli 3.89 kB | ハブ spec `009` R1〜R4 で移行 |
+| [TypeScript 7 と compiler API](../../../docs/beta-lane/2026-10-03-ts7-compiler-api.md) | `next typegen` は通る。`openapi-typescript` は TS 6 を別パッケージに閉じ込めれば通る | ハブ spec `009` R5 で取り込み |
 | （Vitest 5） | ハブへ取り込み済み（2026-10-03） | 完了 |
 
 本 spec は、この役割を続けるための次の作業を定める。散文は日本語、識別子・パス・コードは英語。
