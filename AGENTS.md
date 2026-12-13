@@ -11,6 +11,9 @@ This file provides guidance to AI coding agents when working with code in this r
 - If this file or another project artifact conflicts with the constitution, the
   constitution takes precedence. Amend the constitution and its Sync Impact
   Report before adopting a conflicting workflow.
+- Spec reference rule (constitution 1.2.0): completed specs move to `archive/` under `specs/` with an
+  `ARCHIVED.md`, and code, config and docs never cite spec paths, numbers or requirement IDs
+  (`tests/repo/no-spec-references.spec.ts` enforces it). Put what is needed in the docs.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -83,7 +86,7 @@ tests/
 ## Non-Obvious Patterns
 
 - **Check for updates before starting work** — this repo exists to try the newest releases, so run `mise run outdated` at the start of a task. `pnpm outdated` does not report newer builds of the exact-pinned prereleases; `scripts/check-updates.mjs` does (respecting `minimumReleaseAge`). Apply updates in their own commit and re-run typecheck / tests / build.
-- **`/api/chat` is guarded before the model is called** — `src/lib/ai/chat-handler.ts` runs rate limit (`429`) → optional `CHAT_API_SECRET` bearer check (`401`) → body size (`413`) → `z.strictObject` request schema with a part-type allow-list (`400`; `file`/`source-url` parts are rejected because the AI SDK would fetch their URLs server-side). The route file only does `export const POST = createChatHandler()` because App Router route files may export nothing but HTTP methods; tests call `createChatHandler({ now, rateLimiter })` for a fresh limiter per test. Input limits live in `src/lib/ai/limits.ts` (zod-free, shared with the client's `maxLength`). The rate limiter is in-process memory — per instance, not global, with a bounded key count. Never key it on a client-sent header: `clientKey(request, TRUSTED_PROXY_HOPS)` ignores `X-Forwarded-For` at 0 hops and takes the Nth address from the right otherwise. Spec: `specs/002-chat-api-abuse-hardening/`.
+- **`/api/chat` is guarded before the model is called** — `src/lib/ai/chat-handler.ts` runs rate limit (`429`) → optional `CHAT_API_SECRET` bearer check (`401`) → body size (`413`) → `z.strictObject` request schema with a part-type allow-list (`400`; `file`/`source-url` parts are rejected because the AI SDK would fetch their URLs server-side). The route file only does `export const POST = createChatHandler()` because App Router route files may export nothing but HTTP methods; tests call `createChatHandler({ now, rateLimiter })` for a fresh limiter per test. Input limits live in `src/lib/ai/limits.ts` (zod-free, shared with the client's `maxLength`). The rate limiter is in-process memory — per instance, not global, with a bounded key count. Never key it on a client-sent header: `clientKey(request, TRUSTED_PROXY_HOPS)` ignores `X-Forwarded-For` at 0 hops and takes the Nth address from the right otherwise.
 - **Inject time, never call `new Date()` in tools** — tools and the rate limiter take a `Clock` (`src/lib/clock.ts`); `createChatAgent(model, { now })` threads it into `createGetCurrentTimeTool(now)`. Tests pass a fixed clock.
 - **Secret scanning is `gitleaks git`, never `gitleaks dir`** — `dir` would walk `node_modules/` and `.next/`. The CI job needs `fetch-depth: 0` or it scans a single commit.
 

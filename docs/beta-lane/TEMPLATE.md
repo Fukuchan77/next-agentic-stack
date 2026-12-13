@@ -1,7 +1,7 @@
 # <検証トピック>
 - 対象ハブコミット: `<ハブ main の 7〜40 桁の commit hash>`
 - 検証したコミット: `<本リポジトリの 7〜40 桁の commit hash>`
-- 対象の据え置き: <`docs/dependency-policy.md §8.1 <行名・障害>` | `ADR-<番号> <具体的な採用障害>` | `spec <番号> <具体的な採用障害>`>
+- 対象の据え置き: <`docs/dependency-policy.md §8.1 <行名・障害>` | `ADR-<番号> <具体的な採用障害>` | `hub PR #<番号> <具体的な採用障害>`>
 - 判定: <解消 | 部分解消 | 未解消>
 - 未解決事項: <未解決事項の要約。ない場合は「なし」>
 
@@ -30,7 +30,7 @@ entry condition が成立する前に probe を開始しない。成立後も、
 ## 通したゲート
 
 `mise run <task>` を優先し、command と result を必ず一対で残す。必要な gate は独自に列挙せず、
-[plan DES-5.6 Gate matrix](../../specs/001-hub-beta-lane/plan.md#gate-matrix-des-56) の対象レーンを参照する。
+[Gate matrix](README.md#gate-matrix) の対象レーンを参照する。
 失敗した command も削除せず、その failure と測定限界を result に書く。
 
 | Command | Result |

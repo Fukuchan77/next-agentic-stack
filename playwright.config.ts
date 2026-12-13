@@ -19,7 +19,7 @@ export default defineConfig({
 			use: { ...devices["Desktop Chrome"] },
 		},
 		{
-			// Safari エンジン。Firefox はクラウドで起動できないため外した(hub spec 013)。
+			// Safari エンジン。Firefox はクラウドで起動できないため外した(ハブも同じ)。
 			name: "webkit",
 			use: { ...devices["Desktop Safari"] },
 		},
