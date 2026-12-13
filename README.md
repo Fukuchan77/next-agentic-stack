@@ -10,7 +10,7 @@
 2026-10-03 から、本リポジトリは統合ハブ
 [`vaz-agentic-ai-next`](https://github.com/Fukuchan77/vaz-agentic-ai-next) の
 **TypeScript ベータ検証レーン**を兼ねます。ハブは安定版チャネルで、本リポジトリは「ハブの次の版」を先に動かします。
-ハブは 2026-11-15 に Node 26 LTS へ移行済み(ハブ spec `011`)で、TypeScript 7 の安定版と Vitest 5 も取り込み済みです。
+ハブは 2026-11-15 に Node 26 LTS へ移行済みで、TypeScript 7 の安定版と Vitest 5 も取り込み済みです。
 そのため本リポジトリが先行するのは、TypeScript 7.x の nightly、Next.js canary、Playwright alpha です。
 版の現況は `package.json` と `mise.toml` が正本で、ハブの対応表は
 [`docs/dependency-policy.md`](https://github.com/Fukuchan77/vaz-agentic-ai-next/blob/main/docs/dependency-policy.md) にあります。
