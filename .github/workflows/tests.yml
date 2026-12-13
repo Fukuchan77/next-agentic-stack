@@ -36,7 +36,38 @@ jobs:
       - name: Test
         run: pnpm exec vitest run --coverage
 
-  bundle-size:
+  # bundle-size もこの job の build を使う。失敗時の識別は step 名(Bundle Size Check)で行う
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # build は 1 回だけ行い、bundle-size と e2e で共有する(以前は別 job で 2 回ビルドしていた)
+      - name: Build
+        run: pnpm run build
+
+      - name: Bundle Size Check
+        run: pnpm run size
+
+      # Playwright 1.64 はプレリリース(alpha)のため公式コンテナイメージ
+      # (mcr.microsoft.com/playwright)が存在しない。正式版の公開後は
+      # `container: image: mcr.microsoft.com/playwright:v1.64.x-noble` に戻し、このステップを削除する。
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps chromium webkit
+
+      - name: E2E Tests
+        run: pnpm exec playwright test
+
+  lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -45,39 +76,53 @@ jobs:
         with:
           persist-credentials: false
 
+      # Node / pnpm は mise.toml の固定バージョンで用意する
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm run build
+      - name: Lint
+        run: pnpm exec biome check .
 
-      - name: Bundle Size Check
-        run: pnpm run size
+      - name: Type Check
+        run: pnpm run typecheck
 
-  e2e:
+  secret-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
 
     steps:
+      # gitleaks git はコミット単位で走査するため全履歴が必要(既定の depth 1 だと 1 コミットしか見ない)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
+      # gitleaks は mise.toml の固定バージョンで用意する
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Secret Scan
+        run: mise run secret-scan
 
-      # Playwright 1.64 はプレリリース(alpha)のため公式コンテナイメージ
-      # (mcr.microsoft.com/playwright)が存在しない。正式版の公開後は
-      # `container: image: mcr.microsoft.com/playwright:v1.64.x-noble` に戻し、このステップを削除する。
-      - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps chromium webkit
-
-      - name: Build
-        run: pnpm run build
-
-      - name: E2E Tests
-        run: pnpm exec playwright test
+  # 必須チェックはこの 1 本だけ。上の job のどれかが失敗・キャンセル・skip なら落ちる。
+  # `if: always()` がないと、needs の失敗で skip された集約 job が「未実行」のまま
+  # ruleset の必須チェックを永久に待たせる
+  ci-status:
+    name: CI status
+    needs: [lint, secret-scan, unit, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check required jobs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "needs results: ${RESULTS}"
+          for r in ${RESULTS}; do
+            if [ "$r" != "success" ]; then
+              echo "::error::a required job did not succeed (${r})"
+              exit 1
+            fi
+          done

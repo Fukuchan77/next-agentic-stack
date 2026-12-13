@@ -49,6 +49,12 @@ updates:
           - "lucide-react"
       dev-tooling:
         dependency-type: "development"
+      # 上のどのグループにも入らない通常依存の minor / patch を 1 PR にまとめる。
+      # Dependabot は先に一致したグループへ入れるため、必ず最後に置く。major は個別 PR のまま
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"

@@ -210,8 +210,8 @@ TypeScript 7.2 / Next.js 16.6 / Playwright 1.67 に対応する stable が表示
 
 push のたびに GitHub Actions で以下を実行します。
 
-- **lint**:`biome check` + `pnpm typecheck`(`next typegen` + `tsc`)/ gitleaks(secret-scan)
-- **tests**:`vitest run --coverage`(unit)/ `size-limit`(bundle)/ Playwright(e2e)
+- **lint**(`tests.yml` の job):`biome check` + `pnpm typecheck`(`next typegen` + `tsc`)/ gitleaks(secret-scan)
+- **tests**:`vitest run --coverage`(unit)/ `size-limit`(bundle)と Playwright(e2e)は build を共有する 1 job。`CI status` が必須チェックの集約(ruleset はこの 1 本を指す)
 - **codeql**:`codeql.yml`(push / PR / 週次)が CodeQL で静的解析する
 - **node27-lane**:`node27-lane.yml`(週次 + 手動 + 対象ファイルの PR)は Node 27 alpha の情報用レーンで、合否はマージを止めない
 - **security**:`pnpm audit`(push 時の `tests.yml` に加え、既知 CVE は lockfile が変わらなくても新規公開されるため `security-daily.yml` が毎日実行)
