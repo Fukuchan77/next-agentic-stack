@@ -1,7 +1,7 @@
 # 002-chat-api-abuse-hardening — Requirements
 
-出典: [security-review-20261210.md](../../.sdd/reviews/security-review-20261210.md) と
-[threat-model.md](../../.sdd/security/threat-model.md)（`Intent: PRODUCTION`、HEAD `b06f4ba`）。
+出典: [security-review-20261210.md](../../../.sdd/reviews/security-review-20261210.md) と
+[threat-model.md](../../../.sdd/security/threat-model.md)（`Intent: PRODUCTION`、HEAD `b06f4ba`）。
 目的: 公開された `POST /api/chat` で、provider 課金とプロセスの可用性を第三者に消費されないようにする。
 
 ## Requirements
