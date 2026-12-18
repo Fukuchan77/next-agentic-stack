@@ -70,8 +70,7 @@ export const chatRequestSchema = z.strictObject({
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
 
 export type ParseChatRequestResult =
-	| { ok: true; data: ChatRequest }
-	| { ok: false; status: 400 | 413; error: string };
+	{ ok: true; data: ChatRequest } | { ok: false; status: 400 | 413; error: string };
 
 /** リクエストボディをサイズ上限付きで読み取り、スキーマで検証する */
 export async function parseChatRequest(request: Request): Promise<ParseChatRequestResult> {
