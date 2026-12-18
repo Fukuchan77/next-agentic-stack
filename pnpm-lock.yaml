@@ -214,8 +214,8 @@ importers:
         specifier: ^1.93.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
       next:
-        specifier: 16.6.0-canary.16
-        version: 16.6.0-canary.16(@playwright/test@1.67.0-alpha-2026-12-11)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 16.6.0-canary.23
+        version: 16.6.0-canary.23(@playwright/test@1.67.0-alpha-2026-12-11)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       radix-ui:
         specifier: ^1.9.0
         version: 1.9.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -278,8 +278,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       typescript:
-        specifier: 7.2.0-dev.20261212.1
-        version: 7.2.0-dev.20261212.1
+        specifier: 7.2.0-dev.20261216.1
+        version: 7.2.0-dev.20261216.1
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.3.8(@types/node@26.6.12)(jiti@2.7.0))
@@ -674,8 +674,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
 
-  '@next/env@16.6.0-canary.16':
-    resolution: {integrity: sha512-amASC6HsPCOndSqCE1acm6NcWXCkGWKlbOWaVTyTVRYu+LqnrjuhBR+nwJrWwd9ios79N4X/hF5eOHrpfHd3WA==}
+  '@next/env@16.6.0-canary.23':
+    resolution: {integrity: sha512-hSaTME2C970aR5WYPkMG2bjnJdi4EJQjY+NzmvOD+N1UtXdFw/TSoN9wf+3D7+L59tX41iFCx8ILuIIIfNY4Dw==}
 
   '@next/safe-image-optimization-darwin-arm64@0.0.5':
     resolution: {integrity: sha512-eLmNqQUXb15/Rxdax/VJAgumutFqlSs5pcWYFYv/34UXaI9uTaguhBcPCkSlJWzrpmtLhDWR/iF86efmmcglJA==}
@@ -744,54 +744,54 @@ packages:
       '@next/safe-image-optimization-wasm32':
         optional: true
 
-  '@next/swc-darwin-arm64@16.6.0-canary.16':
-    resolution: {integrity: sha512-Bjo2jPUqY/bCXhxPCA1ia5Q+yr1BfZJCvKYKRBqpxxhnenhYTJdmfw+bUARTCSK+q4Wypkz/zXq3HbUN+uvg/g==}
+  '@next/swc-darwin-arm64@16.6.0-canary.23':
+    resolution: {integrity: sha512-aNycdzjIZfmbDtPCJPpxpZldCYU9GH7APqm2Tljk753zX2MIFA96AKfsicv3hEZJ83SWn1MKAOQFUfwMz8+nQA==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@next/swc-darwin-x64@16.6.0-canary.16':
-    resolution: {integrity: sha512-dqgERG6dxIN4t9ozlOFnVPY/9w7q+ZEBP0h4dn8DOPeIaO9s6AEMP0le1I0mPMR1gdnBLIKE3mlEXWHwN1LNlA==}
+  '@next/swc-darwin-x64@16.6.0-canary.23':
+    resolution: {integrity: sha512-V8yuN2s8L7OoUYjmPsv5rEOZnmYMv5VkfL0JEFIQ2ruIXHu6ckAA4421uqflDuCHMdxSJ5PfLcKj3GaXB7hv0g==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [darwin]
 
-  '@next/swc-linux-arm64-gnu@16.6.0-canary.16':
-    resolution: {integrity: sha512-8kaoBS9IX0cfVKWAy9bYxd4NFyd+iK/y1WOdNBhsWlohGs+syZ44+btfZlXGaFRcaC5+AE0DHA/ApNL75f3gwQ==}
+  '@next/swc-linux-arm64-gnu@16.6.0-canary.23':
+    resolution: {integrity: sha512-zJDQV8yAQNVBPzOr3hsEyyWmcstMBpd41WMvtp8yeN3Xsp+jJtPHifn8k+id4BzUwGDaMiZmVTF8JQB/f58+Jg==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@next/swc-linux-arm64-musl@16.6.0-canary.16':
-    resolution: {integrity: sha512-17Uq0A2gUyBKCS/VbidsQ61+1NIYjdMYQQu87B8LtrxOMTGT3rW8yjEWAb4bg5R86jbceJzMftU1P1SgaDRnJA==}
+  '@next/swc-linux-arm64-musl@16.6.0-canary.23':
+    resolution: {integrity: sha512-VSK1XLSuv6BQ+IeVFgJVqau4zPJkrxj3Iy4NG2xbfAwaunP9yI8Eq5SwQamFpRnITrHZfZ7YTEuKfYaYkM8nRA==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@next/swc-linux-x64-gnu@16.6.0-canary.16':
-    resolution: {integrity: sha512-4cN09toQALFRq3Jhb3d9jk6KjqgikTNaElbnqwz1W2z4NnCH6fY2ueIxwQCtjRb9Tog68HRkbBngKXK2LW6OTw==}
+  '@next/swc-linux-x64-gnu@16.6.0-canary.23':
+    resolution: {integrity: sha512-ZZRpoSzWWr0hzCNdQnIG+/sJJ5V8HMoLEBv45iKrntaHe/MKIoUDvCJ04vNkbnTFhXD4I9BkOPgQgnxsXf85kQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@next/swc-linux-x64-musl@16.6.0-canary.16':
-    resolution: {integrity: sha512-9qKzMSM2h1L61ylrU9D/kre/8pjFnEESKiqrhIf2c83dzqUDH+UFH5lnR7qyN2w1Kbyk0ADXfydTMgTqhFbjkA==}
+  '@next/swc-linux-x64-musl@16.6.0-canary.23':
+    resolution: {integrity: sha512-lRRe4DP9Adjk5OfL7tvvuOdE0yC1wguGP7x8UkSPewCBeTABaCksAZ4NvqpiZNXpagp8F/XXcMc8u+hM/ybnaQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@next/swc-win32-arm64-msvc@16.6.0-canary.16':
-    resolution: {integrity: sha512-fJbJog0ySvWVAnEjC42ZRlFkOATgJsYzZmb2cNJWsyAZO9EF0FuH3B8KPR/mtaW3ky6t+hHJiXBthF4em1c9rA==}
+  '@next/swc-win32-arm64-msvc@16.6.0-canary.23':
+    resolution: {integrity: sha512-bj6ECg6mnveJgGZ3SroDP3HV6VpDniJxX7Mhlkg9m2hou3C8sua0hMzbCyUHUUcjIpkfzDBM5TMqHu+LKmdUkg==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [win32]
 
-  '@next/swc-win32-x64-msvc@16.6.0-canary.16':
-    resolution: {integrity: sha512-gbrFd9MPUUPz+9Jy/craYNwAmU+Fjh8x3XCFZoO7xfNzd9bVRcfEOdY+Mlw4OooLrCPrXMdehoqQS8lM/f0X5Q==}
+  '@next/swc-win32-x64-msvc@16.6.0-canary.23':
+    resolution: {integrity: sha512-8qT4qPbiR4qhP4YoZmn2+5E+ikSjnCou9JZU7dgc8tb3npZ4cKk2l6NK9Wa+hZ0NYnIiTE5HML2jVP5Odw2YEg==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
@@ -1761,44 +1761,44 @@ packages:
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
-  '@typescript/typescript-darwin-arm64@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-Y6IKAnO9jJMcjCvEosA//1VhfSKx+S7nwkOe53OvcGoLegHjnvqpKZZYYkh6w3lW5/vbgcFxx/eNS720O26Q9Q==}
+  '@typescript/typescript-darwin-arm64@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-ZiN9P+NNOVpgrA8oxJMebDkYF0oDaKa2y5W8aYQ8sc93+stJgZncucwWKmOwpX2pzIO4Bnw1Jhvg+kXZCe8POw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-Fs3l6CiJgzfec6+l+TxzXKbmTlAwBxG3AsQfN0dzkHOt85jQZd91u6wliZiaqdOTddTfLbUtuoZPZbP5dZwuvw==}
+  '@typescript/typescript-darwin-x64@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-Jq+rtmwTHmu1m9rlFvbqGGoeJe53p4jeugVD6Qju5KBPudxAhpdFOsU9oQ87WJF4WVLfaDZJi5KzIjaK6YOskA==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-linux-arm64@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-pqm68/GQjFCQ/bBeIWzyR/ogp4qWVtkEHk3RpKjbCYbJarqQobudhqtcSprA0WoC7afWMnuM+Hw0esLtaCqIVw==}
+  '@typescript/typescript-linux-arm64@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-HmBowqdzNSYBNdJTBJiIrAno42eUDA+LkOMZ30iQv3Zhnc/nRLWJk0sesbmldgVAYETiyvZtjRQn6/W6jLxOHg==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-eaV9q6iSUi6r2zNTQNnYytM3DwXZDYs9Ax5b/ougvC/lOnl0A/j77NdL3OVe/7HFQ4Rd2UU1Iwr9izHhQ9YBdA==}
+  '@typescript/typescript-linux-arm@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-kWvBDKEBZX/R8o8hU5dkoMvrmXMcRcQ6EgMPAXd4W4boDpI42k0jlH9rj9XmILP9MYQy1tsdcEIbN5b31eYpTw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-NLAC5n7FOfS0foZAFMIBlnfFrtMLTeMdFlR7BDQ2d+H/jDZbapFTwu/v2TkpOzcT4XwuFcG+X/5djE+C0fl0cw==}
+  '@typescript/typescript-linux-x64@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-uRxqQAgvuBAEeMIKmOeReMFEHsf/5rqJPMRNrD+nfn6xCWq1noAzj/LvFrhZWHm7O0zdG7vlDghK661hokpywQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-win32-arm64@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-PXVdN8Nb/AcSrsYQqHJfCbVoKRtMNGJOvY/LYbyRHlvddR+eiZhPEs18fclVKTwz8EAmgWYUsjtktI441ugMUw==}
+  '@typescript/typescript-win32-arm64@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-LwLv8B/2ZSU44zpHw5KBM0G8FQ2vPXi2608XS9S6pLPXY9ofGCnoCVQY3Q/Cp6hP08MVNJjoiIhoCIMqHje4gg==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.2.0-dev.20261212.1':
-    resolution: {integrity: sha512-oxwIFKJ1QoX5t2PmTKkLKkBP4DT1sLyZiQX0CchTQi2+Wb0uFZ0CYNZRtfHIQGgszLlxmofFRWKxPbekoAonrw==}
+  '@typescript/typescript-win32-x64@7.2.0-dev.20261216.1':
+    resolution: {integrity: sha512-VOhIneTRUx6cJFw97rteUwVPcbPjSM//N1UF7dbkpE9VTJF9C9xiwh3u6DPuaMqrYFMvk5/OhhIbfNYO0hxtbQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -2141,8 +2141,8 @@ packages:
   nanospinner@1.2.2:
     resolution: {integrity: sha512-Zt/AmG6qRU3e+WnzGGLuMCEAO/dAu45stNbHY223tUxldaDAeE+FxSPsd9Q+j+paejmm0ZbrNVs5Sraqy3dRxA==}
 
-  next@16.6.0-canary.16:
-    resolution: {integrity: sha512-z2RGbN3GnJ8de3oCrVTXHCTrcwg5NKDbWEilVyczwDFMSCN82YWZkP0aEr8wcIWb6XuVVI3K5py7oq42PNYjyw==}
+  next@16.6.0-canary.23:
+    resolution: {integrity: sha512-bQ48PT1XrtxWzJ7u8VKcgOloU7N02ZTzrL2WEKL6Tqfp+kj07RfsnNTSGaKJeLh0Xx3SU8YvCcSMpGc+lDWvTQ==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
@@ -2388,8 +2388,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  typescript@7.2.0-dev.20261212.1:
-    resolution: {integrity: sha512-hAU7kdwnhPL3HWitxW3ubdmGCS0+6MPopi5F/NKCyAOZZiysjknNkyYqDQcXZIt7NWa/D16cgdp8CknUYh9Oow==}
+  typescript@7.2.0-dev.20261216.1:
+    resolution: {integrity: sha512-SLVrGPWL4Yil6VXy6ah5bJQdENX5JmDsO8LKhqax+UIFLqcFBANaj36WThdzZx/uXv8LXsVosy/uvCi4+tCsPw==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -2866,7 +2866,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@next/env@16.6.0-canary.16': {}
+  '@next/env@16.6.0-canary.23': {}
 
   '@next/safe-image-optimization-darwin-arm64@0.0.5':
     optional: true
@@ -2915,28 +2915,28 @@ snapshots:
       '@next/safe-image-optimization-win32-arm64-msvc': 0.0.5
       '@next/safe-image-optimization-win32-x64-msvc': 0.0.5
 
-  '@next/swc-darwin-arm64@16.6.0-canary.16':
+  '@next/swc-darwin-arm64@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-darwin-x64@16.6.0-canary.16':
+  '@next/swc-darwin-x64@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-linux-arm64-gnu@16.6.0-canary.16':
+  '@next/swc-linux-arm64-gnu@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-linux-arm64-musl@16.6.0-canary.16':
+  '@next/swc-linux-arm64-musl@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-linux-x64-gnu@16.6.0-canary.16':
+  '@next/swc-linux-x64-gnu@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-linux-x64-musl@16.6.0-canary.16':
+  '@next/swc-linux-x64-musl@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-win32-arm64-msvc@16.6.0-canary.16':
+  '@next/swc-win32-arm64-msvc@16.6.0-canary.23':
     optional: true
 
-  '@next/swc-win32-x64-msvc@16.6.0-canary.16':
+  '@next/swc-win32-x64-msvc@16.6.0-canary.23':
     optional: true
 
   '@oxc-project/types@0.156.0': {}
@@ -3888,25 +3888,25 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
-  '@typescript/typescript-darwin-arm64@7.2.0-dev.20261212.1':
+  '@typescript/typescript-darwin-arm64@7.2.0-dev.20261216.1':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.2.0-dev.20261212.1':
+  '@typescript/typescript-darwin-x64@7.2.0-dev.20261216.1':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.2.0-dev.20261212.1':
+  '@typescript/typescript-linux-arm64@7.2.0-dev.20261216.1':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.2.0-dev.20261212.1':
+  '@typescript/typescript-linux-arm@7.2.0-dev.20261216.1':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.2.0-dev.20261212.1':
+  '@typescript/typescript-linux-x64@7.2.0-dev.20261216.1':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.2.0-dev.20261212.1':
+  '@typescript/typescript-win32-arm64@7.2.0-dev.20261216.1':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.2.0-dev.20261212.1':
+  '@typescript/typescript-win32-x64@7.2.0-dev.20261216.1':
     optional: true
 
   '@vercel/oidc@3.2.0': {}
@@ -4187,9 +4187,9 @@ snapshots:
     dependencies:
       picocolors: 1.1.1
 
-  next@16.6.0-canary.16(@playwright/test@1.67.0-alpha-2026-12-11)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.6.0-canary.23(@playwright/test@1.67.0-alpha-2026-12-11)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@next/env': 16.6.0-canary.16
+      '@next/env': 16.6.0-canary.23
       '@next/safe-image-optimization': 0.0.5
       '@swc/helpers': 0.5.24
       baseline-browser-mapping: 2.11.39
@@ -4199,14 +4199,14 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       styled-jsx: 5.1.6(react@19.3.1)
     optionalDependencies:
-      '@next/swc-darwin-arm64': 16.6.0-canary.16
-      '@next/swc-darwin-x64': 16.6.0-canary.16
-      '@next/swc-linux-arm64-gnu': 16.6.0-canary.16
-      '@next/swc-linux-arm64-musl': 16.6.0-canary.16
-      '@next/swc-linux-x64-gnu': 16.6.0-canary.16
-      '@next/swc-linux-x64-musl': 16.6.0-canary.16
-      '@next/swc-win32-arm64-msvc': 16.6.0-canary.16
-      '@next/swc-win32-x64-msvc': 16.6.0-canary.16
+      '@next/swc-darwin-arm64': 16.6.0-canary.23
+      '@next/swc-darwin-x64': 16.6.0-canary.23
+      '@next/swc-linux-arm64-gnu': 16.6.0-canary.23
+      '@next/swc-linux-arm64-musl': 16.6.0-canary.23
+      '@next/swc-linux-x64-gnu': 16.6.0-canary.23
+      '@next/swc-linux-x64-musl': 16.6.0-canary.23
+      '@next/swc-win32-arm64-msvc': 16.6.0-canary.23
+      '@next/swc-win32-x64-msvc': 16.6.0-canary.23
       '@playwright/test': 1.67.0-alpha-2026-12-11
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
@@ -4493,15 +4493,15 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  typescript@7.2.0-dev.20261212.1:
+  typescript@7.2.0-dev.20261216.1:
     optionalDependencies:
-      '@typescript/typescript-darwin-arm64': 7.2.0-dev.20261212.1
-      '@typescript/typescript-darwin-x64': 7.2.0-dev.20261212.1
-      '@typescript/typescript-linux-arm': 7.2.0-dev.20261212.1
-      '@typescript/typescript-linux-arm64': 7.2.0-dev.20261212.1
-      '@typescript/typescript-linux-x64': 7.2.0-dev.20261212.1
-      '@typescript/typescript-win32-arm64': 7.2.0-dev.20261212.1
-      '@typescript/typescript-win32-x64': 7.2.0-dev.20261212.1
+      '@typescript/typescript-darwin-arm64': 7.2.0-dev.20261216.1
+      '@typescript/typescript-darwin-x64': 7.2.0-dev.20261216.1
+      '@typescript/typescript-linux-arm': 7.2.0-dev.20261216.1
+      '@typescript/typescript-linux-arm64': 7.2.0-dev.20261216.1
+      '@typescript/typescript-linux-x64': 7.2.0-dev.20261216.1
+      '@typescript/typescript-win32-arm64': 7.2.0-dev.20261216.1
+      '@typescript/typescript-win32-x64': 7.2.0-dev.20261216.1
 
   undici-types@8.9.0: {}
 
