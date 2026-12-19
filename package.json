@@ -18,7 +18,7 @@
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"lucide-react": "^1.94.0",
-		"next": "16.6.0-canary.24",
+		"next": "16.6.0-canary.25",
 		"radix-ui": "^1.9.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
@@ -27,7 +27,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
-		"@playwright/test": "1.67.0-alpha-2026-12-11",
+		"@playwright/test": "1.67.0-alpha-2026-12-18",
 		"@size-limit/file": "^14.3.0",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@testing-library/dom": "^10.4.2",
@@ -41,7 +41,7 @@
 		"jsdom": "^31.3.0",
 		"size-limit": "^14.3.0",
 		"tailwindcss": "^4.3.5",
-		"typescript": "7.2.0-dev.20261216.1",
+		"typescript": "7.2.0-dev.20261217.1",
 		"vitest": "^5.1.2"
 	},
 	"scripts": {
