@@ -60,6 +60,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # npm と同じく、公開から 24 時間未満の版は提案しない
+    cooldown:
+      default-days: 1
     groups:
       github-actions:
         patterns:
