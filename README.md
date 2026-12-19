@@ -64,7 +64,7 @@
 前提: [mise](https://mise.jdx.dev) をインストール済みであること(Node と pnpm は mise が `mise.toml` の固定バージョンで用意します)。
 
 ```bash
-mise install              # Node 26.15.0 / pnpm 12.29.0 を用意
+mise install              # Node 26.15.1 / pnpm 12.30.1 を用意
 pnpm install              # 依存をインストール
 cp .env.example .env.local  # API キー・モデルを設定
 mise run dev              # 開発サーバーを http://localhost:3000 で起動
