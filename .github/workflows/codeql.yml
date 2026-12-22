@@ -7,11 +7,9 @@ on:
   schedule:
     - cron: "17 1 * * 1"
 
-# コード スキャン結果のアップロードには security-events: write が必要
+# ワークフロー全体の権限は読み取りだけにし、書き込み権限は各 job で付ける
 permissions:
   contents: read
-  security-events: write
-  actions: read
 
 # 同一ブランチへの連続 push で古い実行を自動キャンセルする
 concurrency:
@@ -22,6 +20,11 @@ jobs:
   analyze:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # コード スキャン結果のアップロードには security-events: write が必要
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,6 +49,11 @@ jobs:
   analyze-actions:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # コード スキャン結果のアップロードには security-events: write が必要
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
