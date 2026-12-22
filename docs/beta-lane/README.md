@@ -12,6 +12,7 @@
 | 2026-10-06 | エージェント UI 部品 | ハブ `e26f6fe` の 3 部品を無改変コピーし、プレリリース toolchain で Agent UI 行のゲートがすべて通ったため解消。starter の `card.tsx` に 3 export を追加 | hub ADR-0008 | [記録](2026-10-06-agent-ui.md) |
 | 2026-11-15 | Node 26 LTS | Node 26.13.1(Lithium)で starter の gate(biome・typecheck・Vitest・build・size・audit)と Chromium E2E がすべて通ったが、ハブの worker ローダーと Docker イメージは対象外のため部分解消 | hub PR #216 | [記録](2026-11-15-node-26.md) |
 | 2026-12-11 | Node 27 alpha | alpha.0.3.0 でも Next.js 16.6 canary の開発サーバーが `rawHeaders.hasOwnProperty is not a function` で落ち E2E が 0 件のため未解消。biome・typecheck・Vitest・build・size は通る。学習リポジトリ 2 つから移設した先行 runtime レーンの最初の記録 | 未取り込み | [記録](2026-12-11-node27-alpha.md) |
+| 2026-12-22 | Node 27 alpha.0.4.0 | Next.js 16.6.0-canary.28 でも開発・本番の両サーバーが `hasOwnProperty is not a function` で落ち E2E が 0 件のため未解消。biome・typecheck・Vitest・build・size は通る | 未取り込み | [記録](2026-12-22-node27-alpha.md) |
 
 ## 待機中のトリガー
 
