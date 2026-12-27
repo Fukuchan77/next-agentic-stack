@@ -21,3 +21,12 @@ allowBuilds:
 # - source-map-js <1.2.2: GHSA-68fv-2mgg-jv7q(next/vite > postcss 経由。1.2.2 は 2026-09-30 公開)
 overrides:
   source-map-js@<1.2.2: ^1.2.2
+
+# pnpm 12 は依存パッケージがエージェント向けの skill をプロジェクトに入れる権限を、allowBuilds とは
+# 別に `permissions`(capability `skills`)で管理する。`ai` は 7.1.15 から `skills/ai-sdk/SKILL.md` を
+# 同梱する。内容は `node_modules/ai/docs/` の参照(このルールは AGENTS.md にある)に加えて、`ai` の
+# 導入・更新の提案、Vercel AI Gateway の利用とモデル一覧の取得も指示する。第三者の指示はレビューなしで
+# 取り込まないため拒否する(hub と同じ扱い)。true にする場合はレビューを経た変更として行う。
+permissions:
+  ai:
+    skills: false
