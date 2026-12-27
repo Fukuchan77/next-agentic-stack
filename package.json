@@ -14,7 +14,7 @@
 		"@ai-sdk/openai": "^4.0.142",
 		"@ai-sdk/openai-compatible": "^3.0.110",
 		"@ai-sdk/react": "^4.0.212",
-		"ai": "^7.1.16",
+		"ai": "^7.1.19",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"lucide-react": "^1.94.0",
