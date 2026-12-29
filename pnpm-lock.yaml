@@ -213,8 +213,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
       next:
-        specifier: 16.6.0-canary.37
-        version: 16.6.0-canary.37(@playwright/test@1.67.0-alpha-2026-12-27)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 16.6.0-canary.38
+        version: 16.6.0-canary.38(@playwright/test@1.67.0-alpha-2026-12-28)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       radix-ui:
         specifier: ^1.10.1
         version: 1.10.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -235,8 +235,8 @@ importers:
         specifier: ^2.6.12
         version: 2.6.12
       '@playwright/test':
-        specifier: 1.67.0-alpha-2026-12-27
-        version: 1.67.0-alpha-2026-12-27
+        specifier: 1.67.0-alpha-2026-12-28
+        version: 1.67.0-alpha-2026-12-28
       '@size-limit/file':
         specifier: ^14.3.0
         version: 14.3.0(size-limit@14.3.0)
@@ -641,8 +641,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@next/env@16.6.0-canary.37':
-    resolution: {integrity: sha512-+lPcXCA1nkRyNbaA682VEZkEljpgS1bpWUr2Is9BqTNDpdhg0gLsLB4qAZJSwN7LSdE06px9+c5sjitu8Kzqvg==}
+  '@next/env@16.6.0-canary.38':
+    resolution: {integrity: sha512-DUtpbDsO3hp74udtdqrGavI0CupSzEnFu4J66TpmjzBDV6VUoRtnQ/u3z1+KpQExZhiIYaSphRNXX/S9pYQ4iA==}
 
   '@next/safe-image-optimization-darwin-arm64@0.0.5':
     resolution: {integrity: sha512-eLmNqQUXb15/Rxdax/VJAgumutFqlSs5pcWYFYv/34UXaI9uTaguhBcPCkSlJWzrpmtLhDWR/iF86efmmcglJA==}
@@ -711,54 +711,54 @@ packages:
       '@next/safe-image-optimization-wasm32':
         optional: true
 
-  '@next/swc-darwin-arm64@16.6.0-canary.37':
-    resolution: {integrity: sha512-BZqqeVjzXULdybDyt4BUujCPIhOhsqz9Au+svIEAp+QnaY8Xs7Lx/tOrF3tI3ydurpGD/nNehzr3pmJEf+YkAg==}
+  '@next/swc-darwin-arm64@16.6.0-canary.38':
+    resolution: {integrity: sha512-qVSfroVMDCGVETiDo1dYDy9Ubput/T7a3F/WdlA5aPUojn1eRWojZoDx6zpctOZxp21m1Bc7SN/ed5qfxCCqgA==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@next/swc-darwin-x64@16.6.0-canary.37':
-    resolution: {integrity: sha512-njUzXeMbHli1Ci7tyhIIDk3BAlBnYK8b5utlev4+GGWK/6jcai714T6yYfHau3hKWP8hTjDYhM1zPGvy+ihNKQ==}
+  '@next/swc-darwin-x64@16.6.0-canary.38':
+    resolution: {integrity: sha512-BIl4AAO5WpyWjHCZdDEk6mnx+EvdTYXOt3y2ZQRv38emr0DQqB1PVn4U5mmGgfeZg/K4DCyn5S930UvnDwUwcQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [darwin]
 
-  '@next/swc-linux-arm64-gnu@16.6.0-canary.37':
-    resolution: {integrity: sha512-blnvPtxyUnPSquVL9Pc0zlXP2Xpny7wjaduCJ+1ruEVmQ5VS7oGI1LVJeeSP2yJpLWNDWPMcSJh/jntlDHdRLQ==}
+  '@next/swc-linux-arm64-gnu@16.6.0-canary.38':
+    resolution: {integrity: sha512-ryWAzZuKgQo+5HVPjXT/ZA1ckEIGf9jVandbpOHLeMqlkWTHkX35hcHWxAo3fdRu0r1aF6SQFJJEr8cp2xho6A==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@next/swc-linux-arm64-musl@16.6.0-canary.37':
-    resolution: {integrity: sha512-2lbXLMACMseBHdmILYGOQQ8AsUYn8vCioF80rqQ8KfxJeYyACkH4lcc7tVTZs98/SxFoO6KifMlRODf8sX4C+g==}
+  '@next/swc-linux-arm64-musl@16.6.0-canary.38':
+    resolution: {integrity: sha512-DT6ih0xj8yADBK8Tts65Q+Mg6YThKorn9vUUr8zVG2fM0jFJC/wriPhm3v9A4Hj4l9MwdTUsNFziE3i7wEFFaw==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@next/swc-linux-x64-gnu@16.6.0-canary.37':
-    resolution: {integrity: sha512-oLPTnH01+Ym55PWMPOhJ0FAyByFGH0YkyFkQK/nMYveRjRBqmTvjBUaq6683kluG44FXipVM9nbBChqN0qeCTw==}
+  '@next/swc-linux-x64-gnu@16.6.0-canary.38':
+    resolution: {integrity: sha512-DLLmcIwsx68rY4pag6MOXhibUwNRZig+U+hBm1NiyXCWEYQ293N2VlqU+pTdvB61Tdb6jorIXM4BM+tJvPhbsw==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@next/swc-linux-x64-musl@16.6.0-canary.37':
-    resolution: {integrity: sha512-Unt/XyuLRQ3nHTaGzcMXf9+WNGEWYQYU+WbWEYG94mrci7gjgF09zAvmDng221nAvN76dZKAouIZY2zp6ionog==}
+  '@next/swc-linux-x64-musl@16.6.0-canary.38':
+    resolution: {integrity: sha512-yLdrkSaw5x3FpF9pc5qKw4Im0WfLYN6zdsqAfZnPpxKgQCwxlS3lKvlDM14y4j+dPwLgAKbP+/eeW6Ky1zidfw==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@next/swc-win32-arm64-msvc@16.6.0-canary.37':
-    resolution: {integrity: sha512-P5xMJ9WikfG76YTb6hU7W/mYfSulDR1fV5Op0UPDE8yV9kalcpr+sy+hGw6eUwuaBlYIeb5v3t3UXBavky0pAQ==}
+  '@next/swc-win32-arm64-msvc@16.6.0-canary.38':
+    resolution: {integrity: sha512-dFa2aI0W9wEvzcIvCFLChvKaeROSqJwyYJICwwyWYEZayUwSG7NovSzeMJEo26aaBruQBivVsW3EYmZEFWnKQg==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [win32]
 
-  '@next/swc-win32-x64-msvc@16.6.0-canary.37':
-    resolution: {integrity: sha512-tWqGXFxZwqX1pvJo1ccXxh/xExZ6gw1r4KK54RoYZL3vbYMc0hBVsJKbobvlc5GF3eT0pCIAZhX+QfLwHnC6pA==}
+  '@next/swc-win32-x64-msvc@16.6.0-canary.38':
+    resolution: {integrity: sha512-9S+H+VnzG7xDXrb0aP6Aa3//LG3HngVQrKp7iY4UC0fj6CQEbAsPG9ho7DmP1d8rTbpRiHTghRenVrYEy8a76g==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
@@ -766,8 +766,8 @@ packages:
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
 
-  '@playwright/test@1.67.0-alpha-2026-12-27':
-    resolution: {integrity: sha512-DzhFRv6A3PaZJtdLyf8APmrFRlQcPODs8txipHedoMTBJmSgvI8zeasUC+0rmfPpiaSLZWA3C8vqrSMvBvZ5pw==}
+  '@playwright/test@1.67.0-alpha-2026-12-28':
+    resolution: {integrity: sha512-Ltm/7836wRpNqfoZ7L/RhZotyVW6TUTQXHL/M4ip8U+Yph3NF9Y59p1CIvVP2LSc9UyXLdrqhOOQoXdN3/Ft+Q==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2135,8 +2135,8 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
-  next@16.6.0-canary.37:
-    resolution: {integrity: sha512-kSNCdt3eahrdqXDfU8DlzYY4FmIi4He6c0hV0HRZqc0Z5oso11Oe8ubXjoG5+Fas9frCA5+59gVve25Xxjhgmg==}
+  next@16.6.0-canary.38:
+    resolution: {integrity: sha512-FCbB3w5ymertq6b7bzltEB1a/GHdz7YCvWwVGv9B9Q5lQaMydz6MPHEpWHVRMaj70GU2Jp/Kc5sybs/SZHzlCg==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
@@ -2193,13 +2193,13 @@ packages:
     resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
     engines: {node: '>=16.20.0'}
 
-  playwright-core@1.67.0-alpha-2026-12-27:
-    resolution: {integrity: sha512-JvOAphSNXzRtMkJjlTDZwLZTLF14WqaJIBe7diBR/Eid2AutDQYYqCgkGBsfSfygBP1LQINsMqMXAFVFAToXCw==}
+  playwright-core@1.67.0-alpha-2026-12-28:
+    resolution: {integrity: sha512-MJhY7Y6+PL2fuJ8BLFq4o4bITca6zdlTcwTUJMHBXE9iyroZcLS3WZlYNqFcqhxlUOwxb8J4jHEqc4DeXHkPSQ==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.67.0-alpha-2026-12-27:
-    resolution: {integrity: sha512-WHu7l/EbXTYxOTN6eTrkVqy4t5WpSdAZWeomOsManjYGq5wRYcCISNWP73mxl6d5xWLfhJ4Ua4ieTOfbzHfTPg==}
+  playwright@1.67.0-alpha-2026-12-28:
+    resolution: {integrity: sha512-via0MatcQcxphdO2d6w6ozAnmr8NSY3g9Db6d17fR/9ACd2L+4FoOgWm66ZDL89/0gMD18etkbameyJeaQu5rQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2845,7 +2845,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@next/env@16.6.0-canary.37': {}
+  '@next/env@16.6.0-canary.38': {}
 
   '@next/safe-image-optimization-darwin-arm64@0.0.5':
     optional: true
@@ -2894,35 +2894,35 @@ snapshots:
       '@next/safe-image-optimization-win32-arm64-msvc': 0.0.5
       '@next/safe-image-optimization-win32-x64-msvc': 0.0.5
 
-  '@next/swc-darwin-arm64@16.6.0-canary.37':
+  '@next/swc-darwin-arm64@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-darwin-x64@16.6.0-canary.37':
+  '@next/swc-darwin-x64@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-linux-arm64-gnu@16.6.0-canary.37':
+  '@next/swc-linux-arm64-gnu@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-linux-arm64-musl@16.6.0-canary.37':
+  '@next/swc-linux-arm64-musl@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-linux-x64-gnu@16.6.0-canary.37':
+  '@next/swc-linux-x64-gnu@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-linux-x64-musl@16.6.0-canary.37':
+  '@next/swc-linux-x64-musl@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-win32-arm64-msvc@16.6.0-canary.37':
+  '@next/swc-win32-arm64-msvc@16.6.0-canary.38':
     optional: true
 
-  '@next/swc-win32-x64-msvc@16.6.0-canary.37':
+  '@next/swc-win32-x64-msvc@16.6.0-canary.38':
     optional: true
 
   '@oxc-project/types@0.164.0': {}
 
-  '@playwright/test@1.67.0-alpha-2026-12-27':
+  '@playwright/test@1.67.0-alpha-2026-12-28':
     dependencies:
-      playwright: 1.67.0-alpha-2026-12-27
+      playwright: 1.67.0-alpha-2026-12-28
 
   '@radix-ui/react-accessible-icon@1.2.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -4224,9 +4224,9 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  next@16.6.0-canary.37(@playwright/test@1.67.0-alpha-2026-12-27)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.6.0-canary.38(@playwright/test@1.67.0-alpha-2026-12-28)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@next/env': 16.6.0-canary.37
+      '@next/env': 16.6.0-canary.38
       '@next/safe-image-optimization': 0.0.5
       '@swc/helpers': 0.5.24
       baseline-browser-mapping: 2.11.46
@@ -4236,15 +4236,15 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       styled-jsx: 5.1.6(react@19.3.1)
     optionalDependencies:
-      '@next/swc-darwin-arm64': 16.6.0-canary.37
-      '@next/swc-darwin-x64': 16.6.0-canary.37
-      '@next/swc-linux-arm64-gnu': 16.6.0-canary.37
-      '@next/swc-linux-arm64-musl': 16.6.0-canary.37
-      '@next/swc-linux-x64-gnu': 16.6.0-canary.37
-      '@next/swc-linux-x64-musl': 16.6.0-canary.37
-      '@next/swc-win32-arm64-msvc': 16.6.0-canary.37
-      '@next/swc-win32-x64-msvc': 16.6.0-canary.37
-      '@playwright/test': 1.67.0-alpha-2026-12-27
+      '@next/swc-darwin-arm64': 16.6.0-canary.38
+      '@next/swc-darwin-x64': 16.6.0-canary.38
+      '@next/swc-linux-arm64-gnu': 16.6.0-canary.38
+      '@next/swc-linux-arm64-musl': 16.6.0-canary.38
+      '@next/swc-linux-x64-gnu': 16.6.0-canary.38
+      '@next/swc-linux-x64-musl': 16.6.0-canary.38
+      '@next/swc-win32-arm64-msvc': 16.6.0-canary.38
+      '@next/swc-win32-x64-msvc': 16.6.0-canary.38
+      '@playwright/test': 1.67.0-alpha-2026-12-28
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@babel/core'
@@ -4280,11 +4280,11 @@ snapshots:
 
   pkce-challenge@5.0.2: {}
 
-  playwright-core@1.67.0-alpha-2026-12-27: {}
+  playwright-core@1.67.0-alpha-2026-12-28: {}
 
-  playwright@1.67.0-alpha-2026-12-27:
+  playwright@1.67.0-alpha-2026-12-28:
     dependencies:
-      playwright-core: 1.67.0-alpha-2026-12-27
+      playwright-core: 1.67.0-alpha-2026-12-28
 
   postcss@8.5.23:
     dependencies:
