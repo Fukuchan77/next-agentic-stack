@@ -31,7 +31,7 @@
 - 先行 runtime(Node 27 alpha など)の検証も、2026-12-11 から本リポジトリに集約しました。学習用の
   `genai-lab-ts` と `from-genai-to-agentic-ai` は stable 固定の一本道にし、先行版の結果はここへのリンクで案内します。
   レーンは `mise.node27.toml`(`MISE_ENV=node27`)と CI の `node27-lane.yml`(情報用、合否を決めない)で、
-  記録は [docs/beta-lane/2026-12-11-node27-alpha.md](docs/beta-lane/2026-12-11-node27-alpha.md) にあります。
+  記録は [docs/beta-lane/](docs/beta-lane/README.md) にあります(最新は [docs/beta-lane/2026-12-27-node27-alpha.md](docs/beta-lane/2026-12-27-node27-alpha.md))。
 - 本番相当の機能(認証・RBAC・耐久ワークフロー・承認フロー・RAG・Python API レーン)はハブにあります。
   本リポジトリは軽量なスターターのままにして、それらを複製しません。
 
@@ -41,13 +41,13 @@
 | --- | --- | --- |
 | ランタイム | [Node.js](https://nodejs.org) | 26.15 |
 | 言語 | [TypeScript](https://www.typescriptlang.org)(Go 製ネイティブコンパイラ) | 7.2(nightly) |
-| パッケージ管理 | [pnpm](https://pnpm.io) | 12.26 |
+| パッケージ管理 | [pnpm](https://pnpm.io) | 12.31 |
 | フレームワーク | [Next.js](https://nextjs.org)(App Router + Turbopack) | 16.6(canary) |
 | UI | [React](https://react.dev) | 19.3 |
-| AI | [Vercel AI SDK](https://ai-sdk.dev)(Anthropic / OpenAI / Ollama) | 7.0 |
+| AI | [Vercel AI SDK](https://ai-sdk.dev)(Anthropic / OpenAI / Ollama) | 7.1 |
 | バリデーション | [Zod](https://zod.dev) | 4.6 |
-| Lint / Format | [Biome](https://biomejs.dev) | 2.5 |
-| 単体テスト | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) | 5.0 |
+| Lint / Format | [Biome](https://biomejs.dev) | 2.6 |
+| 単体テスト | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) | 5.1 |
 | E2E テスト | [Playwright](https://playwright.dev)(Chromium / WebKit) | 1.67(alpha) |
 | UI / スタイル | [shadcn/ui](https://ui.shadcn.com)(new-york)+ [Tailwind CSS](https://tailwindcss.com)(`@tailwindcss/postcss`) | — / 4.3 |
 | ツール/タスク管理 | [mise](https://mise.jdx.dev)(Node / pnpm バージョン + タスクランナー) | — |
@@ -140,15 +140,19 @@ src/
     page.tsx                      # トップページ(Server Component)
     globals.css                   # Tailwind の読み込みと shadcn/ui のテーマトークン(ダークモード含む)
     api/chat/route.ts             # チャット API(Route Handler。実体は lib/ai/chat-handler.ts)
-  components/ui/                  # shadcn/ui の部品(ソースをコピーして所有する。components.json 参照)
+  components/
+    agent-ui/                     # ハブ由来のエージェント UI 部品(互換性検証用)
+    ui/                           # shadcn/ui の部品(ソースをコピーして所有する。components.json 参照)
   lib/
     utils.ts                      # cn()(clsx + tailwind-merge)
     clock.ts                      # 現在時刻の注入点(Clock。テストで時刻を固定する)
     rate-limit.ts                 # クライアントごとの固定ウィンドウ・レート制限(キー数上限・信頼プロキシ段数)
   lib/ai/
-    chat-handler.ts               # /api/chat の処理(レート制限 → 入力検証 → エージェント)
+    chat-auth.ts                  # 任意の共有シークレット(CHAT_API_SECRET)の定数時間 Bearer 照合
+    chat-handler.ts               # /api/chat の処理(レート制限 → 認証 → 入力検証 → エージェント)
     chat-request.ts               # リクエストの strict スキーマとサイズ上限付き読み取り
     limits.ts                     # 入力上限(クライアント/サーバー共有。zod 非依存)
+    model-allowlist.ts            # モデル ID の唯一の定義(既定値と動作確認済み一覧)
     providers.ts                  # プロバイダ ID(クライアント/サーバー共有。zod 非依存)
     env.ts                        # AI 関連環境変数の Zod スキーマ(サーバー専用)
     registry.ts                   # Anthropic / OpenAI / Ollama のプロバイダレジストリ
@@ -159,6 +163,8 @@ src/
     getFeatureName.ts             # Server Component から呼ぶデータ取得関数
 tests/
   *.spec.ts(x)                    # Vitest 単体テスト
+  agent-ui/*.spec.tsx             # エージェント UI 部品の fixture 単体テスト
+  repo/*.spec.ts                  # リポジトリ契約テスト(beta-lane / gate / CI 集約など)
   helpers/mockModel.ts            # AI SDK のモックモデル(ai/test)
   setupTests.ts                   # Vitest グローバルセットアップ
   tsconfig.json                   # テスト用 tsconfig(vitest/globals 型を追加)
@@ -183,6 +189,8 @@ tests/
 
 - `minimumReleaseAge: 1440`:公開から 24 時間未満のバージョンを解決しない(プレリリース版も 24 時間以上経過したビルドを選んで固定しており、例外は設けていない)。
 - `allowBuilds`:install/postinstall スクリプトはデフォルトでブロックし、許可/拒否を明示。
+- `permissions`:依存パッケージが同梱するエージェント向け skill の自動取り込みを拒否(`ai: { skills: false }`)。
+- `overrides`:親パッケージのメジャー更新なしで推移的依存の脆弱版を最小限パッチ。
 - Node / pnpm のバージョンを `mise.toml` と `package.json`(`packageManager` / `engines`)で固定。
 - CI で `pnpm install --frozen-lockfile` + `pnpm audit --audit-level=moderate`。
 - Dependabot(`.github/dependabot.yml`)が npm と GitHub Actions の更新 PR を毎週作成する(`cooldown: 1 日` で `minimumReleaseAge` と整合)。`@playwright/test` は alpha の版番号形式の混在で誤ったダウングレード PR が作られるため対象外とし、`mise run outdated` で確認する。
@@ -212,7 +220,7 @@ push のたびに GitHub Actions で以下を実行します。
 
 - **lint**(`tests.yml` の job):`biome check` + `pnpm typecheck`(`next typegen` + `tsc`)/ gitleaks(secret-scan)
 - **tests**:`vitest run --coverage`(unit)/ `size-limit`(bundle)と Playwright(e2e)は build を共有する 1 job。`CI status` が必須チェックの集約(ruleset はこの 1 本を指す)
-- **codeql**:`codeql.yml`(push / PR / 週次)が CodeQL で静的解析する
+- **codeql**:`codeql.yml`(push / 週次)が CodeQL で JavaScript/TypeScript と GitHub Actions ワークフローを静的解析する
 - **node27-lane**:`node27-lane.yml`(週次 + 手動 + 対象ファイルの PR)は Node 27 alpha の情報用レーンで、合否はマージを止めない
 - **security**:`pnpm audit`(push 時の `tests.yml` に加え、既知 CVE は lockfile が変わらなくても新規公開されるため `security-daily.yml` が毎日実行)
 
