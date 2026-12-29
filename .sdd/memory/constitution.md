@@ -1,5 +1,13 @@
 <!--
 SYNC IMPACT REPORT
+Version Change: 1.2.0 → 1.2.1 (2026-12-29)
+Modified Sections:
+  - 5. 自動化された品質ゲートと予算 (PATCH): 承認・実装済みの現行状態に本文を同期した。
+    (1) 2026-10-04 に導入済みの `mise run gate` に合わせ、旧フォールバック表現（「存在しない現状では」）を削除した。
+    (2) 2026-11-25 に `docs/bundle-budget.md` で承認済みの Client JS 予算（240 kB → 245 kB）を反映した。
+    原則の追加や遵守範囲の実質的な拡張を伴わない同期のため PATCH とする。
+  - Synced: `.sdd/steering/tech.md`（Client JS 245 kB、Gate command の記述を同一変更で更新）
+---- 1.2.0 (2026-12-13) ----
 Version Change: 1.1.0 → 1.2.0 (2026-12-13)
 Modified Sections:
   - Governance: spec 参照規則を追加した。完了した spec は `specs/archive/` へ移し、成果物のコード・設定・文書は spec を参照しない。
@@ -98,12 +106,11 @@ Deferred Items:
 
 - コマンドは `mise.toml` を正とし、定義済みタスクは `mise run <task>` で実行しなければならない
   （MUST）。
-- 変更完了前に `mise run gate` が存在する場合はそれを実行しなければならない（MUST）。存在しない
-  現状では、少なくとも `mise run lint`、`mise run typecheck`、`mise run test:run`、
-  `mise run build` を実行しなければならない（MUST）。
+- 変更完了前に `mise run gate`（lint → typecheck → test:run → build を直列実行）を
+  実行しなければならない（MUST）。
 - UI フロー、ブラウザ動作、ビルド成果物、またはクライアント資産を変更した場合は、該当する
   `mise run test:e2e` と `mise run size` も実行しなければならない（MUST）。
-- Client JS 240 kB、Client CSS 6 kB（いずれも brotli）の予算を維持し、緩和には計測結果と
+- Client JS 245 kB、Client CSS 6 kB（いずれも brotli）の予算を維持し、緩和には計測結果と
   承認済みの仕様または計画変更を要求する（MUST）。
 - ゲート失敗を既存問題として扱う場合は、ベースブランチでも同じ失敗が再現する証拠を示さなければ
   ならない（MUST）。
@@ -164,6 +171,6 @@ Deferred Items:
 - **Review cadence**: constitution は、プレリリース技術の安定版移行、ハブとの責務変更、品質予算の
   変更、または新しい SDD feature の計画開始時に再確認しなければならない（MUST）。
 
-**Version**: 1.2.0 |
+**Version**: 1.2.1 |
 **Ratified**: 2026-10-03 |
-**Last amended**: 2026-12-13
+**Last amended**: 2026-12-29

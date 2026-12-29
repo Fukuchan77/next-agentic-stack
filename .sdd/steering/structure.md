@@ -28,13 +28,14 @@ src/
 |------|-------|
 | `src/app/` | App Router の layout、page、route、global CSS。処理本体は持たない |
 | `src/sections/<domain>/` | ドメイン単位の component と server-side data access |
+| `src/components/agent-ui/` | ハブ由来の presentational なエージェント UI 部品（互換性検証用） |
 | `src/components/ui/` | ドメイン非依存の UI primitives。コピー済み shadcn/ui を含む |
 | `src/lib/` | clock、rate limit、class helper などの横断的で UI 非依存な処理 |
-| `src/lib/ai/` | provider、env、registry、agent、tool、chat request/handler、limit |
+| `src/lib/ai/` | provider、model-allowlist、env、registry、agent、tool、chat-auth、chat request/handler、limit |
 | `tests/` | source の公開振る舞いを検証する Vitest tests と共有 test helpers |
 | `tests/e2e/` | ブラウザから見える主要 user flow の Playwright tests |
 | `docs/beta-lane/` | ベータ検証ごとの再現手順、結果、ハブへの移送判断 |
-| `specs/<feature>/` | feature ごとの requirements と承認 metadata |
+| `specs/<feature>/` | 進行中 feature の requirements と承認 metadata（完了後は `specs/archive/` へ移動） |
 
 ## Naming Conventions
 

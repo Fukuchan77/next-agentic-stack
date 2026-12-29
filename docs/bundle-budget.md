@@ -1,6 +1,6 @@
 # クライアントバンドル予算の変更記録
 
-`size-limit`(`package.json`)がクライアント JS / CSS(brotli)の上限を CI の `bundle-size` job で検査する。
+`size-limit`(`package.json`)がクライアント JS / CSS(brotli)の上限を CI の `e2e` job(`Bundle Size Check` ステップ)で検査する。
 上限の変更は、実測値をこの表に残すレビュー済みの変更として行う。
 
 | 日付 | クライアント JS 上限 | 実測 | 理由 | 承認 |
