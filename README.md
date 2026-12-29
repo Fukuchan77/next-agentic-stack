@@ -41,12 +41,12 @@
 | --- | --- | --- |
 | ランタイム | [Node.js](https://nodejs.org) | 26.15 |
 | 言語 | [TypeScript](https://www.typescriptlang.org)(Go 製ネイティブコンパイラ) | 7.2(nightly) |
-| パッケージ管理 | [pnpm](https://pnpm.io) | 12.26 |
+| パッケージ管理 | [pnpm](https://pnpm.io) | 12.31 |
 | フレームワーク | [Next.js](https://nextjs.org)(App Router + Turbopack) | 16.6(canary) |
 | UI | [React](https://react.dev) | 19.3 |
 | AI | [Vercel AI SDK](https://ai-sdk.dev)(Anthropic / OpenAI / Ollama) | 7.0 |
 | バリデーション | [Zod](https://zod.dev) | 4.6 |
-| Lint / Format | [Biome](https://biomejs.dev) | 2.5 |
+| Lint / Format | [Biome](https://biomejs.dev) | 2.6 |
 | 単体テスト | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) | 5.0 |
 | E2E テスト | [Playwright](https://playwright.dev)(Chromium / WebKit) | 1.67(alpha) |
 | UI / スタイル | [shadcn/ui](https://ui.shadcn.com)(new-york)+ [Tailwind CSS](https://tailwindcss.com)(`@tailwindcss/postcss`) | — / 4.3 |
