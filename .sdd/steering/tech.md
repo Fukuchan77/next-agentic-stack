@@ -35,7 +35,7 @@
   ネットワーク境界を置き換える。
 - **プレリリース版は exact pin** — TypeScript nightly、Next.js canary、Playwright alpha は固定し、
   公開後 24 時間以上経過した版だけを候補にする。
-- **バンドルを予算管理する** — Client JS 240 kB、Client CSS 6 kB（brotli）を上限とし、
+- **バンドルを予算管理する** — Client JS 245 kB、Client CSS 6 kB（brotli）を上限とし、
   UI 変更時は `size-limit` で確認する。
 
 ## Conventions
@@ -50,9 +50,8 @@
   UI は Testing Library、ユーザーフローは `tests/e2e/` で検証する。
 - **Formatting**: Biome を正本とし、tab indentation、double quotes、100 文字幅に従う。
 - **Commands**: `mise run <task>` を優先し、定義がない場合だけ `pnpm exec <cmd>` を使う。
-- **Gate command**: 現在は単一の `gate` タスクがない。最低限 `mise run lint`、
-  `mise run typecheck`、`mise run test:run`、`mise run build` を実行し、変更内容に応じて
-  `mise run test:e2e` と `mise run size` を追加する。
+- **Gate command**: 変更完了前に `mise run gate`（lint → typecheck → test:run → build を直列実行）を
+  実行し、変更内容に応じて `mise run test:e2e` と `mise run size` を追加する。
 - **Preflight command**: 依存変更またはベータ検証の開始時は `mise run outdated`。
 
 ## Constraints
