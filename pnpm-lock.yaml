@@ -214,7 +214,7 @@ importers:
         version: 1.98.0(@types/react@19.3.4)(react@19.3.1)
       next:
         specifier: 16.6.0-canary.41
-        version: 16.6.0-canary.41(@playwright/test@1.67.0-alpha-2026-12-28)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.6.0-canary.41(@playwright/test@1.67.0-alpha-2026-12-31)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       radix-ui:
         specifier: ^1.10.1
         version: 1.10.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -235,8 +235,8 @@ importers:
         specifier: ^2.6.12
         version: 2.6.12
       '@playwright/test':
-        specifier: 1.67.0-alpha-2026-12-28
-        version: 1.67.0-alpha-2026-12-28
+        specifier: 1.67.0-alpha-2026-12-31
+        version: 1.67.0-alpha-2026-12-31
       '@size-limit/file':
         specifier: ^14.3.0
         version: 14.3.0(size-limit@14.3.0)
@@ -766,8 +766,8 @@ packages:
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
 
-  '@playwright/test@1.67.0-alpha-2026-12-28':
-    resolution: {integrity: sha512-Ltm/7836wRpNqfoZ7L/RhZotyVW6TUTQXHL/M4ip8U+Yph3NF9Y59p1CIvVP2LSc9UyXLdrqhOOQoXdN3/Ft+Q==}
+  '@playwright/test@1.67.0-alpha-2026-12-31':
+    resolution: {integrity: sha512-lhuqbZjvyKeWq6F6kFO0xXm/gHyqofw3T0UigAL723yWeyeD/3H8inoptYZcfKV3dmKL+8HOqpI+Q3S0J2mRwg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2193,13 +2193,13 @@ packages:
     resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
     engines: {node: '>=16.20.0'}
 
-  playwright-core@1.67.0-alpha-2026-12-28:
-    resolution: {integrity: sha512-MJhY7Y6+PL2fuJ8BLFq4o4bITca6zdlTcwTUJMHBXE9iyroZcLS3WZlYNqFcqhxlUOwxb8J4jHEqc4DeXHkPSQ==}
+  playwright-core@1.67.0-alpha-2026-12-31:
+    resolution: {integrity: sha512-5sXLdjt5AfP8EXWPcll2wBg6Q91lR18YW6cmfIY59yazI/yZmxgzlQS2/ZbSPJDIWSWSoZwEMHq5dN9CWH9/Ug==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.67.0-alpha-2026-12-28:
-    resolution: {integrity: sha512-via0MatcQcxphdO2d6w6ozAnmr8NSY3g9Db6d17fR/9ACd2L+4FoOgWm66ZDL89/0gMD18etkbameyJeaQu5rQ==}
+  playwright@1.67.0-alpha-2026-12-31:
+    resolution: {integrity: sha512-ngpEXVlto4+6q1Fgo1usI6QaJjKN0cbWZlkjYdsSEdFJAijUdtAbqE99kl8JTy5USRYnBp5tF/QFlLs/2lqrHA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2920,9 +2920,9 @@ snapshots:
 
   '@oxc-project/types@0.164.0': {}
 
-  '@playwright/test@1.67.0-alpha-2026-12-28':
+  '@playwright/test@1.67.0-alpha-2026-12-31':
     dependencies:
-      playwright: 1.67.0-alpha-2026-12-28
+      playwright: 1.67.0-alpha-2026-12-31
 
   '@radix-ui/react-accessible-icon@1.2.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -4224,7 +4224,7 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  next@16.6.0-canary.41(@playwright/test@1.67.0-alpha-2026-12-28)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.6.0-canary.41(@playwright/test@1.67.0-alpha-2026-12-31)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.6.0-canary.41
       '@next/safe-image-optimization': 0.0.5
@@ -4244,7 +4244,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.6.0-canary.41
       '@next/swc-win32-arm64-msvc': 16.6.0-canary.41
       '@next/swc-win32-x64-msvc': 16.6.0-canary.41
-      '@playwright/test': 1.67.0-alpha-2026-12-28
+      '@playwright/test': 1.67.0-alpha-2026-12-31
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@babel/core'
@@ -4280,11 +4280,11 @@ snapshots:
 
   pkce-challenge@5.0.2: {}
 
-  playwright-core@1.67.0-alpha-2026-12-28: {}
+  playwright-core@1.67.0-alpha-2026-12-31: {}
 
-  playwright@1.67.0-alpha-2026-12-28:
+  playwright@1.67.0-alpha-2026-12-31:
     dependencies:
-      playwright-core: 1.67.0-alpha-2026-12-28
+      playwright-core: 1.67.0-alpha-2026-12-31
 
   postcss@8.5.23:
     dependencies:
