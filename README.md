@@ -114,7 +114,7 @@ mise run dev              # 開発サーバーを http://localhost:3000 で起�
 | 用途 | mise | pnpm |
 | --- | --- | --- |
 | 開発サーバー(Turbopack) | `mise run dev` | `pnpm dev` |
-| 開発サーバー(LAN に公開。信頼できるネットワークのみ) | `mise run dev:lan` | `pnpm exec next dev --hostname 0.0.0.0` |
+| 開発サーバー(LAN に公開。信頼できるネットワークのみ) | `mise run dev:lan` | `DEV_LAN=1 pnpm exec next dev --hostname 0.0.0.0` |
 | 本番ビルド(Turbopack) | `mise run build` | `pnpm build` |
 | 本番サーバー | `mise run start` | `pnpm start`(要 build) |
 | 単体テスト(watch) | `mise run test` | `pnpm test` |

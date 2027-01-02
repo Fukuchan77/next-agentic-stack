@@ -1,3 +1,4 @@
+import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 
 // LLM の出力は React のテキストノードとして描画するため、基本のヘッダで十分(CSP は用途に応じて追加する)
@@ -8,10 +9,18 @@ const securityHeaders = [
 	{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Without these, a page opened through this machine's LAN address gets a 403 for `/_next/hmr`
+// and never becomes interactive
+function lanAddresses(): string[] {
+	return Object.values(networkInterfaces())
+		.flatMap((addresses) => addresses ?? [])
+		.filter(({ family, internal }) => family === "IPv4" && !internal)
+		.map(({ address }) => address);
+}
+
 const nextConfig: NextConfig = {
-	// 開発サーバーは 127.0.0.1 で待ち受ける。この指定がないと、そのアドレスで開いた画面に
-	// 開発用のスクリプトを返さず、画面が操作できない
-	allowedDevOrigins: ["127.0.0.1"],
+	// Next.js always allows loopback origins, so only `mise run dev:lan` needs extra entries
+	allowedDevOrigins: process.env.DEV_LAN === "1" ? lanAddresses() : [],
 	typedRoutes: true,
 	async headers() {
 		return [{ source: "/:path*", headers: securityHeaders }];
