@@ -28,7 +28,7 @@ export default defineConfig({
 		// CI では本番ビルド(pnpm build 済み)を next start で配信する。
 		// pnpm 12 の `pnpm start` / `pnpm exec` 経由だと終了シグナルが next-server に届かず
 		// テスト完了後にハングするため、next を直接起動する(pnpm test:e2e が PATH を通す)
-		command: process.env.CI ? "next start" : "next dev",
+		command: process.env.CI ? "next start" : "next dev --hostname 127.0.0.1",
 		url: `http://localhost:${PORT}`,
 		reuseExistingServer: !process.env.CI,
 	},

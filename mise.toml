@@ -10,8 +10,15 @@ gitleaks = "8.30.1"
 postinstall = "pnpm install"
 
 [tasks.dev]
-run = "pnpm exec next dev"
-description = "Start development server (Turbopack)"
+run = "pnpm exec next dev --hostname 127.0.0.1"
+description = "Start development server (Turbopack; loopback only)"
+
+[tasks."dev:lan"]
+# 他の端末から届く。CHAT_API_SECRET が未設定だと、届く人は誰でもあなたの API キーを使える
+run = "pnpm exec next dev --hostname 0.0.0.0"
+# Makes next.config.ts allow this machine's LAN addresses as dev origins
+env = { DEV_LAN = "1" }
+description = "Start development server on every interface (trusted networks only)"
 
 [tasks.build]
 run = "pnpm exec next build"
