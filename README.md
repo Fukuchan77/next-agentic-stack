@@ -67,7 +67,7 @@
 mise install              # Node 26.15.1 / pnpm 12.31.0 を用意
 pnpm install              # 依存をインストール
 cp .env.example .env.local  # API キー・モデルを設定
-mise run dev              # 開発サーバーを http://localhost:3000 で起動
+mise run dev              # 開発サーバーを http://localhost:3000 で起動(この端末からだけ届く)
 ```
 
 ### AI プロバイダの設定
@@ -114,6 +114,7 @@ mise run dev              # 開発サーバーを http://localhost:3000 で起�
 | 用途 | mise | pnpm |
 | --- | --- | --- |
 | 開発サーバー(Turbopack) | `mise run dev` | `pnpm dev` |
+| 開発サーバー(LAN に公開。信頼できるネットワークのみ) | `mise run dev:lan` | `pnpm exec next dev --hostname 0.0.0.0` |
 | 本番ビルド(Turbopack) | `mise run build` | `pnpm build` |
 | 本番サーバー | `mise run start` | `pnpm start`(要 build) |
 | 単体テスト(watch) | `mise run test` | `pnpm test` |

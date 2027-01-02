@@ -31,7 +31,7 @@ Tasks are managed via **mise**. Always check [mise.toml](mise.toml) for availabl
 
 | Action             | Command              |
 | ------------------ | -------------------- |
-| Dev server         | `mise run dev`       |
+| Dev server (127.0.0.1 only; `mise run dev:lan` for other machines) | `mise run dev` |
 | Build              | `mise run build`     |
 | Unit tests (watch) | `mise run test`      |
 | Unit tests (once)  | `mise run test:run`  |
@@ -50,6 +50,15 @@ Direct pnpm equivalents (when mise is unavailable):
 - `pnpm exec vitest run tests/Chat.spec.tsx` — run a single test file
 - `pnpm exec biome check .` — lint check
 - `pnpm typecheck` — `next typegen` + `tsc --noEmit` for `src` and `tests`
+
+## Before claiming done
+
+A proxy signal is not the fact you want to confirm.
+
+- For each behaviour a test claims to protect, break the code and see that test fail.
+- A manual PASS states what was measured, and fails when the step it measures did not run.
+- A new or changed workflow counts as working only after a run on GitHub.
+- A backend (model, provider) counts as supported only after one successful run against the real thing.
 
 ## Architecture
 
